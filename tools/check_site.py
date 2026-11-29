@@ -68,7 +68,7 @@ def check_js(source, label, module=False):
             errors.append(f"JavaScript syntax: {label}: {result.stderr.strip()}")
 
 
-pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "admin").rglob("*.html")) + sorted((ROOT / "catalog").rglob("*.html")) + sorted((ROOT / "poster-library").rglob("*.html"))
+pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "admin").rglob("*.html")) + sorted((ROOT / "catalog").rglob("*.html")) + sorted((ROOT / "poster-library").rglob("*.html")) + sorted((ROOT / "discover").rglob("*.html"))
 for path in pages:
     name = path.relative_to(ROOT).as_posix()
     try:
