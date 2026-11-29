@@ -38,6 +38,8 @@ jobs:
           restore-keys: poster-source-v6-
       - name: Generate multi-source discovery and dated SEO pages
         run: python3 tools/build_discover.py
+      - name: Build special editions and individual artwork pages
+        run: python3 tools/build_special.py
       - name: Save source snapshots
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/cache/save@v4
@@ -52,7 +54,7 @@ jobs:
           cp -- *.html sw.js ads.txt robots.txt sitemap.xml _site/
           mkdir -p _site/assets
           cp -R -- assets/css assets/gallery-previews assets/gallery-data.json _site/assets/
-          cp -R -- js admin catalog poster-library discover _site/
+          cp -R -- js admin catalog poster-library discover special art _site/
           touch _site/.nojekyll
       - uses: actions/setup-node@v4
         with:
