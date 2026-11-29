@@ -110,7 +110,7 @@
         </nav>
     </header>
 
-    <main>
+    <main><p id="classic-record" class="text-center text-yellow-400 mb-4" role="status">Local game progress</p>
         <div class="w-full max-w-2xl mb-4 flex justify-between items-center">
             <a href="games.html" class="inline-flex items-center text-cyan-400 hover:text-yellow-400 transition-colors font-semibold">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -146,7 +146,7 @@
 
     <footer><p>PrintBuddy · Former student-run startup at MNIT Jaipur · Permanently closed</p><p><a href="wall-of-buddy.html">Browse original posters</a> · <a href="custom-poster.html">Custom size planner</a></p></footer>
 
-    <script>
+    <script src="js/progress.js"></script><script>
         const gridElement = document.getElementById('grid');
         const scoreElement = document.getElementById('score');
         const gameOverElement = document.getElementById('game-over');
@@ -154,6 +154,8 @@
         let board = [];
         let score = 0;
         let tileElements = [];
+        let record=PBProgress.load('classic-2048'),level=1,highest=record?.highest||1,best=record?.best||0;
+        function checkpoint(){level=Math.max(1,Math.floor(Math.log2(Math.max(2,...board.flat()))));highest=Math.max(highest,level);best=Math.max(best,score);PBProgress.label('classic-record','Level '+level+' · Highest '+highest+' · Best '+best);PBProgress.save('classic-2048',{level,highest,best,score,entry:0,state:{board},ended:checkGameOver()})}
 
         function setupGame() {
             board = [
@@ -172,7 +174,7 @@
 
             addRandomTile();
             addRandomTile();
-            renderBoard();
+            renderBoard();checkpoint();
         }
 
         function addRandomTile() {
@@ -316,7 +318,7 @@
             if (moved) {
                 addRandomTile();
                 scoreElement.innerText = score;
-                renderBoard();
+                renderBoard();checkpoint();
                 if (checkGameOver()) {
                     gameOverElement.style.display = 'flex';
                 }
@@ -362,14 +364,14 @@
         function afterMove() {
             addRandomTile();
             scoreElement.innerText = score;
-            renderBoard();
+            renderBoard();checkpoint();
             if (checkGameOver()) gameOverElement.style.display = 'flex';
         }
 
         document.addEventListener('keydown', handleInput);
 
         // Init
-        setupGame();
+        if(record&&Array.isArray(record.state.board)&&record.state.board.length===4&&record.state.board.every(row=>Array.isArray(row)&&row.length===4&&row.every(v=>Number.isSafeInteger(v)&&v>=0))){board=record.state.board;score=record.score;scoreElement.innerText=score;renderBoard();checkpoint();if(checkGameOver())gameOverElement.style.display='flex'}else setupGame();
     </script>
 <script src="js/classic-controls.js" defer></script><script src="js/arcade-offline.js" defer></script></body>
 </html>
