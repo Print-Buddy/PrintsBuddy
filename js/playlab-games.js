@@ -2,7 +2,7 @@ export const W=960,H=540;
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const shuffle=(a,random=Math.random)=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 export const catalog={
  hockey:['Air Hockey','Drag your paddle or use arrows. First to seven goals wins.'],
  bricks:['Brick Breaker','Move paddle with drag or arrows. Action launches ball; clear every brick.'],
@@ -19,15 +19,15 @@ const make=(x,y,r=14)=>({x,y,r,vx:0,vy:0});
 const bounce=(b,lo,hi,axis)=>{if(b[axis]<lo||b[axis]>hi){b[axis]=clamp(b[axis],lo,hi);b['v'+axis]*=-1}};
 const hit=(b,r)=>b.x+b.r>r.x&&b.x-b.r<r.x+r.w&&b.y+b.r>r.y&&b.y-b.r<r.y+r.h;
 const terrain=x=>405+45*Math.sin(x/150)+24*Math.sin(x/62);
-function mazeGrid(w,h){const a=Array.from({length:h},()=>Array(w).fill(1));const stack=[[1,1]];a[1][1]=0;while(stack.length){let [x,y]=stack.at(-1),opts=shuffle([[2,0],[-2,0],[0,2],[0,-2]]).filter(([dx,dy])=>x+dx>0&&x+dx<w-1&&y+dy>0&&y+dy<h-1&&a[y+dy][x+dx]);if(!opts.length){stack.pop();continue}let [dx,dy]=opts[0];a[y+dy/2][x+dx/2]=0;a[y+dy][x+dx]=0;stack.push([x+dx,y+dy])}return a}
-export function create(mode){
+function mazeGrid(w,h,seed){let n=seed>>>0;const random=()=>{n=(Math.imul(1664525,n)+1013904223)>>>0;return n/4294967296};const a=Array.from({length:h},()=>Array(w).fill(1));const stack=[[1,1]];a[1][1]=0;while(stack.length){let [x,y]=stack.at(-1),opts=shuffle([[2,0],[-2,0],[0,2],[0,-2]],random).filter(([dx,dy])=>x+dx>0&&x+dx<w-1&&y+dy>0&&y+dy<h-1&&a[y+dy][x+dx]);if(!opts.length){stack.pop();continue}let [dx,dy]=opts[0];a[y+dy/2][x+dx/2]=0;a[y+dy][x+dx]=0;stack.push([x+dx,y+dy])}return a}
+export function create(mode,seed=Math.floor(Math.random()*4294967296)){
  switch(mode){
  case'hockey':return {p:make(480,435,30),ai:make(480,105,30),b:{...make(480,270,16),vy:180,vx:95},us:0,them:0};
  case'bricks':return {x:480,b:make(480,440,11),launched:false,bricks:Array.from({length:55},(_,i)=>({x:42+i%11*80,y:55+Math.floor(i/11)*34,w:73,h:26,c:i%5})),lives:3};
  case'meteor':return {p:make(480,420,19),rocks:[],stars:[],timer:0,life:3,inv:0,t:0};
  case'golf':return {b:make(90,447,10),cup:840,shots:0,angle:-.68,drag:null};
  case'hook':return {a:-1.04,w:0,x:290,y:200,vx:0,vy:0,free:false,t:0};
- case'maze':return {grid:mazeGrid(23,13),x:1,y:1,wait:0,moves:0};
+ case'maze':return {grid:mazeGrid(23,13,seed),x:1,y:1,wait:0,moves:0};
  case'memory':return {cards:shuffle([...Array(8).keys(),...Array(8).keys()]),open:[],solved:new Set(),wait:0,cursor:0,moves:0};
  case'math':return {...question(),time:60,correct:0,flash:0};
  case'stack':return {blocks:[{x:330,w:300,y:490}],x:0,w:300,dir:1,t:0};
