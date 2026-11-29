@@ -35,11 +35,44 @@ try{
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v3.3');return(await c.keys()).map(r=>new URL(r.url).pathname)});
+  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.0');return(await c.keys()).map(r=>new URL(r.url).pathname)});
   assert(cache.includes('/arena.html'));assert(!cache.some(x=>x.startsWith('/admin')));
   await page.context().setOffline(true);await page.goto(base+'arena.html?game=pool');
   await page.waitForFunction(()=>document.getElementById('title').textContent==='Physics Pool');
   await page.context().setOffline(false);
+  assert(cache.includes('/play.html'));assert(!cache.includes('/contact.html'));
+  const labs=[['hockey','Air Hockey'],['bricks','Brick Breaker'],['meteor','Meteor Dodge'],['golf','Gravity Golf'],['hook','Pendulum Hook'],['maze','Maze Escape'],['memory','Memory Match'],['math','Number Sprint'],['stack','Tower Stack'],['wave','Wave Rider']];
+  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+    await page.setViewportSize(viewport);
+    for(const [mode,title] of labs){
+      await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});
+      await page.waitForFunction(t=>document.getElementById('title').textContent===t,title);
+      await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0);
+      await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
+      await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume',mode);
+      await page.locator('#restart').click();assert.equal(await page.locator('#pause').textContent(),'Pause',mode);
+    }
+  }
+  await page.goto(base+'contact.html');
+  await page.fill('#message','Please add another game.');
+  await page.locator('button[type=submit]').click();
+  assert((await page.locator('#draft').inputValue()).includes('Please add another game.'));
+  assert((await page.locator('#whatsapp').getAttribute('href')).startsWith('https://wa.me/'));
+  await page.fill('#message','Updated feedback');assert.equal(await page.locator('#whatsapp').isVisible(),false);
+  await page.goto(base+'wall-of-buddy.html');
+  await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({json:{data:[{id:123,title:'Test open art',artist_title:'Test artist',image_id:'1234-abcd',is_public_domain:true},{id:124,title:'Restricted',image_id:'1234-abce',is_public_domain:false}],pagination:{total_pages:1}}}));
+  await page.locator('#museum-load').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#museum-cards article').length===1);
+  assert((await page.locator('#museum-cards a').last().getAttribute('href')).includes('/full/full/'));
+  await page.selectOption('#museum-source','met');
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1.1/search?*',route=>route.fulfill({json:{total:2,objectIDs:[123,124]}}));
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/*',route=>route.fulfill({json:{objectID:123,title:'Met test',isPublicDomain:route.request().url().endsWith('/123'),primaryImage:'https://images.metmuseum.org/original.jpg',primaryImageSmall:'https://images.metmuseum.org/small.jpg',objectURL:'https://www.metmuseum.org/art/collection/search/123'}}));
+  await page.locator('#museum-load').click();await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
+  assert.equal(await page.locator('#museum-cards article').count(),1);
+  assert.equal(await page.locator('#museum-cards a').last().getAttribute('href'),'https://images.metmuseum.org/original.jpg');
+  await page.goto(base+'play.html?game=math');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+  await page.context().setOffline(true);await page.goto(base+'play.html?game=maze');await page.waitForFunction(()=>document.getElementById('title').textContent==='Maze Escape');await page.context().setOffline(false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: 8 existing routes, archive search and collage previews, 5 arena modes, offline arena cache.');
+  console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, offline arcade.');
 }finally{await browser.close()}
