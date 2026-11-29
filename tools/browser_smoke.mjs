@@ -35,7 +35,7 @@ try{
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.0');return(await c.keys()).map(r=>new URL(r.url).pathname)});
+  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.1');return(await c.keys()).map(r=>new URL(r.url).pathname)});
   assert(cache.includes('/arena.html'));assert(!cache.some(x=>x.startsWith('/admin')));
   await page.context().setOffline(true);await page.goto(base+'arena.html?game=pool');
   await page.waitForFunction(()=>document.getElementById('title').textContent==='Physics Pool');
@@ -77,6 +77,24 @@ try{
   await page.goto(base+'play.html?game=math');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await page.context().setOffline(true);await page.goto(base+'play.html?game=maze');await page.waitForFunction(()=>document.getElementById('title').textContent==='Maze Escape');await page.context().setOffline(false);
+  // Cold navigations with network disabled after initial arcade cache installation.
+  await page.context().setOffline(true);
+  for(const path of ['games.html','2048.html','snake.html','tic-tac-toe.html']){
+    await page.goto(base+path,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('link[href="assets/css/arcade-local.css"]').count(),1,path);
+    assert.equal(await page.locator('script[src*="tailwindcss.com"]').count(),0,path);
+    if(path!=='games.html')await page.locator('.classic-fullscreen').waitFor();
+  }
+  assert.equal(await page.locator('.cell').count(),9);
+  await page.locator('.cell').first().click();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cell')).some(e=>e.textContent==='O'));
+  await page.goto(base+'snake.html');await page.locator('#restart-btn').click();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(300);
+  await page.goto(base+'2048.html');assert.equal(await page.locator('.grid-cell').count(),16);
+  for(const [mode,title] of labs){await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(t=>document.getElementById('title').textContent===t,title)}
+  for(const mode of ['rally','lander','pool','basket','orbit']){await page.goto(base+'arena.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0)}
+  await page.context().setOffline(false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, offline arcade.');
+  console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
