@@ -40,7 +40,9 @@ jobs:
         with:
           node-version: '22'
       - name: Game simulation and rule checks
-        run: node tools/game_rules.mjs
+        run: |
+          node tools/game_rules.mjs
+          node tools/arena_rules.mjs
       - name: Browser smoke test against public artifact
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
