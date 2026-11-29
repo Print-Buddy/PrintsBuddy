@@ -48,11 +48,15 @@ try{
       await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(t=>document.getElementById('title').textContent===t,title);
       await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0);
-      await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
       await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume',mode);
       await page.locator('#restart').click();assert.equal(await page.locator('#pause').textContent(),'Pause',mode);
+      await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
     }
   }
+  for(const path of ['2048.html','snake.html','tic-tac-toe.html']){
+    await page.goto(base+path,{waitUntil:'domcontentloaded'});await page.locator('.classic-fullscreen').waitFor();
+  }
+  await page.locator('.cell').first().click();await page.locator('#restart-btn').click();await page.waitForTimeout(600);assert.equal(await page.locator('.cell').allTextContents().then(a=>a.filter(Boolean).length),0);
   await page.goto(base+'contact.html');
   await page.fill('#message','Please add another game.');
   await page.locator('button[type=submit]').click();
