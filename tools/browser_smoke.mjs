@@ -14,6 +14,17 @@ try{
   for(const id of ['hero','about','services','pricing','discounts','testimonials','faq','team','order','feedback']) assert.equal(await page.locator('#'+id).count(),1,id);
   await page.goto(base+'wall-of-buddy.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#cards article, #wall-collages-grid article').length===43);
+  assert.equal(await page.locator('#anime-grid article').count(),30);
+  assert.equal(await page.locator('#anime-grid a.anime-source').count(),30);
+  assert.equal(await page.locator('#anime-grid a[download]').count(),0);
+  await page.fill('#anime-search','gojo');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),4);
+  await page.selectOption('#anime-series','Naruto');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),0);
+  await page.fill('#anime-search','');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),6);
+  await page.selectOption('#anime-series','');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),30);
   await page.selectOption('#filter','Collage kits');
   assert.equal(await page.locator('#wall-collages-grid article').count(),4);
   await page.locator('#wall-collages-grid button').first().click();
