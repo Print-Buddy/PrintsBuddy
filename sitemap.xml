@@ -1,15 +1,2 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://print-buddy.github.io/Print-Buddy/</loc>
-    <lastmod>2025-07-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://print-buddy.github.io/Print-Buddy/wall-of-buddy.html</loc>
-    <lastmod>2025-07-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-</urlset>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://print-buddy.github.io/PrintsBuddy/</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/wall-of-buddy.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/custom-poster.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/games.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/2048.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/snake.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/tic-tac-toe.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/abstract/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/nature/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/mountains/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/space/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/minimal/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/retro/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/study/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/tech/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/music/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/campus/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/sports/index.html</loc></url><url><loc>https://print-buddy.github.io/PrintsBuddy/catalog/india/index.html</loc></url></urlset>
