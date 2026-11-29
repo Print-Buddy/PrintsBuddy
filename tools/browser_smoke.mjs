@@ -14,8 +14,8 @@ try{
   for(const id of ['hero','about','services','pricing','discounts','testimonials','faq','team','order','feedback']) assert.equal(await page.locator('#'+id).count(),1,id);
   await page.goto(base+'wall-of-buddy.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#cards article, #wall-collages-grid article').length===43);
-  assert.equal(await page.locator('#anime-grid article').count(),11);
-  assert.equal(await page.locator('#anime-grid a.anime-source').count(),11);
+  assert.equal(await page.locator('#anime-grid article').count(),13);
+  assert.equal(await page.locator('#anime-grid a.anime-source').count(),13);
   assert.equal(await page.locator('#anime-grid a[download]').count(),0);
   await page.fill('#anime-search','gojo');
   assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),3);
@@ -24,7 +24,7 @@ try{
   await page.fill('#anime-search','');
   assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),2);
   await page.selectOption('#anime-series','');
-  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),11);
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),13);
   await page.selectOption('#filter','Collage kits');
   assert.equal(await page.locator('#wall-collages-grid article').count(),4);
   await page.locator('#wall-collages-grid button').first().click();
@@ -187,6 +187,17 @@ try{
   await page.goto(base+'tic-tac-toe.html');await page.waitForFunction(()=>document.getElementById('classic-record').textContent.includes('Round 9'));
   assert.equal(await page.locator('.cell').nth(0).textContent(),'X');assert.equal(await page.locator('.cell').nth(1).textContent(),'O');
   console.log('Progress checks passed: memory and lander next-stage/reload, saved classic board, snake and tic-tac-toe round.');
+  await page.goto(base+'special/index.html');
+  const special=await page.evaluate(()=>fetch('manifest.json').then(r=>r.json()));
+  assert.equal(special.originals,54);assert(special.art_pages>=20000);assert(special.anime>=13);
+  assert.equal(await page.locator('.dc-card').count(),48);
+  await page.locator('.dc-card h2 a').first().click();
+  await page.locator('.detail-image img').waitFor();
+  await page.waitForFunction(()=>document.querySelector('.detail-image img').naturalWidth>0);
+  assert.equal(await page.locator('a[download]').count(),1);
+  assert.equal(await page.locator('script[type="application/ld+json"]').count(),1);
+  await page.goto(base+'special/anime.html');assert.equal(await page.locator('.dc-card').count(),special.anime);
+  await page.goto(base+'special/romance.html');assert.equal(await page.locator('.dc-card').count(),6+special.romantic_museum);
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
