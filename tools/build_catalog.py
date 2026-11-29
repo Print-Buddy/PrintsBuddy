@@ -112,7 +112,7 @@ def main():
     assert count==1008
     body=f'<section class="pb-section"><p class="pb-kicker">12 collections · {count} designs</p><h1>Find your wall aesthetic.</h1><p>Original vector posters for student rooms and personal spaces, grouped by theme. Every design has a stable ID and a downloadable SVG. These are generated design variations, not licensed character or celebrity artwork.</p></section><section class="pb-grid">{"".join(links)}</section>'
     (OUT/"index.html").write_text(page("Original wall poster collections","Explore 1,008 original vector poster variations in 12 collections for hostel rooms, study walls and personal decor.",body,"../"),encoding="utf-8")
-    public=["","wall-of-buddy.html","custom-poster.html","games.html","2048.html","snake.html","tic-tac-toe.html","arena.html","catalog/index.html",*urls]
+    public=["","wall-of-buddy.html","custom-poster.html","games.html","2048.html","snake.html","tic-tac-toe.html","arena.html","play.html","contact.html","catalog/index.html",*urls]
     ns="http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("",ns); root=ET.Element(f"{{{ns}}}urlset")
     for path in public:

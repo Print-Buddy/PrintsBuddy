@@ -44,7 +44,7 @@
     </style>
 <meta name="description" content="Play Tic-Tac-Toe against the computer in the PrintBuddy arcade.">
 <link rel="stylesheet" href="assets/css/printbuddy.css">
-</head>
+<style>.classic-fullscreen{position:fixed;right:16px;bottom:16px;z-index:1000;background:#0f766e;color:white;border:1px solid #5eead4;padding:10px 14px;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}main:fullscreen{background:#132923;overflow:auto;width:100%;min-height:100%;padding:14px}main:fullscreen .classic-fullscreen{position:fixed} @media(max-width:480px){.classic-fullscreen{right:8px;bottom:8px;padding:8px}}</style></head>
 <body class="pb-legacy">
     <header>
         <nav>
@@ -105,6 +105,7 @@
 
         let board = ['', '', '', '', '', '', '', '', ''];
         let gameActive = true;
+        let aiTimer = null;
         const player = 'X';
         const ai = 'O';
 
@@ -125,7 +126,7 @@
         }
 
         function handleCellClick(e) {
-            const cell = e.target;
+            const cell = e.currentTarget;
             const index = parseInt(cell.getAttribute('data-index'));
 
             if (board[index] !== '' || !gameActive) return;
@@ -144,8 +145,10 @@
             statusDisplay.textContent = 'Computer thinking...';
             gameActive = false; // Prevent clicks while AI thinks
 
-            setTimeout(() => {
+            aiTimer = setTimeout(() => {
+                aiTimer = null;
                 const aiMove = getBestMove();
+                if (aiMove === undefined) return;
                 makeMove(aiMove, ai);
 
                 if (checkWin(board, ai)) {
@@ -171,6 +174,8 @@
         }
 
         function restartGame() {
+            if (aiTimer !== null) clearTimeout(aiTimer);
+            aiTimer = null;
             board = ['', '', '', '', '', '', '', '', ''];
             gameActive = true;
             statusDisplay.textContent = 'Your turn (X)';
@@ -256,5 +261,5 @@
         cells.forEach(cell => cell.addEventListener('click', handleCellClick));
         restartBtn.addEventListener('click', restartGame);
     </script>
-</body>
+<script src="js/classic-controls.js" defer></script></body>
 </html>

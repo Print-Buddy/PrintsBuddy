@@ -97,7 +97,7 @@
     </style>
 <meta name="description" content="Play 2048, the classic sliding number puzzle, in the PrintBuddy arcade.">
 <link rel="stylesheet" href="assets/css/printbuddy.css">
-</head>
+<style>.classic-fullscreen{position:fixed;right:16px;bottom:16px;z-index:1000;background:#0f766e;color:white;border:1px solid #5eead4;padding:10px 14px;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}main:fullscreen{background:#132923;overflow:auto;width:100%;min-height:100%;padding:14px}main:fullscreen .classic-fullscreen{position:fixed} @media(max-width:480px){.classic-fullscreen{right:8px;bottom:8px;padding:8px}}</style></head>
 <body class="pb-legacy">
     <header>
         <nav>
@@ -305,6 +305,8 @@
         }
 
         function handleInput(e) {
+            if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+            e.preventDefault();
             let moved = false;
             if (e.key === 'ArrowLeft') moved = slideLeft();
             else if (e.key === 'ArrowRight') moved = slideRight();
@@ -322,8 +324,8 @@
         }
 
         // Touch handling
-        let touchStartX = 0;
-        let touchStartY = 0;
+        let touchStartX = null;
+        let touchStartY = null;
 
         gridElement.addEventListener('touchstart', e => {
             touchStartX = e.touches[0].clientX;
@@ -335,7 +337,7 @@
         }, {passive: false});
 
         gridElement.addEventListener('touchend', e => {
-            if (!touchStartX || !touchStartY) return;
+            if (touchStartX === null || touchStartY === null) return;
 
             let touchEndX = e.changedTouches[0].clientX;
             let touchEndY = e.changedTouches[0].clientY;
@@ -353,8 +355,8 @@
                 else if (dy < -30) { slideUp() && afterMove(); }
             }
 
-            touchStartX = 0;
-            touchStartY = 0;
+            touchStartX = null;
+            touchStartY = null;
         });
 
         function afterMove() {
@@ -369,5 +371,5 @@
         // Init
         setupGame();
     </script>
-</body>
+<script src="js/classic-controls.js" defer></script></body>
 </html>

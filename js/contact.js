@@ -1,0 +1,5 @@
+'use strict';
+const $=id=>document.getElementById(id),f=$('contact-form');
+f.addEventListener('submit',e=>{e.preventDefault();if(!f.reportValidity())return;const msg=$('message').value.trim();if(msg.length<5){$('status').textContent='Please enter at least five characters.';return}const name=$('name').value.trim();const draft=['PrintBuddy website feedback','Topic: '+$('topic').value,...(name?['Name: '+name]:[]),'Message: '+msg].join('\n');$('draft').value=draft;$('copy').disabled=false;$('whatsapp').href='https://wa.me/919251028070?text='+encodeURIComponent(draft);$('whatsapp').hidden=false;$('status').textContent='Draft ready. Nothing has been sent.'});
+f.addEventListener('input',()=>{$('draft').value='';$('copy').disabled=true;$('whatsapp').hidden=true;$('whatsapp').removeAttribute('href');$('status').textContent=''});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').value);$('status').textContent='Copied.'}catch{$('draft').focus();$('draft').select();$('status').textContent='Select and copy the preview manually.'}};

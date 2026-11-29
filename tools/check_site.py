@@ -110,7 +110,7 @@ for path in pages:
 for path in sorted((ROOT / "js").rglob("*.js")):
     if path.stat().st_size <= 1:
         warnings.append(f"Empty JavaScript placeholder: {path.relative_to(ROOT)}")
-    check_js(path.read_text(encoding="utf-8"), str(path.relative_to(ROOT)))
+    check_js(path.read_text(encoding="utf-8"), str(path.relative_to(ROOT)), path.name in ("playlab.js", "playlab-games.js"))
 
 try:
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
