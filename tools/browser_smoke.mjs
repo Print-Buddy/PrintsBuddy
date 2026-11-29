@@ -143,6 +143,34 @@ try{
   }
   await page.goto(base+'discover/years.html');
   assert((await page.locator('a[href^="year-"]').count())>0);
+  // Persistent campaign behavior through the actual browser player.
+  await page.goto(base+'play.html?game=memory');
+  await page.evaluate(()=>{
+    PBProgress.save('lab-memory',{level:4,highest:4,entry:1200,score:1900,best:1900,ended:false,advance:false,state:{cards:[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7],open:[],solved:new Set(Array.from({length:14},(_,i)=>i)),wait:0,cursor:14,moves:7}});
+  });
+  // Navigate via a neutral page so the running player cannot overwrite the fixture.
+  await page.goto(base+'games.html');
+  await page.evaluate(()=>PBProgress.save('lab-memory',{level:4,highest:4,entry:1200,score:1900,best:1900,ended:false,advance:false,state:{cards:[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7],open:[],solved:new Set(Array.from({length:14},(_,i)=>i)),wait:0,cursor:14,moves:7}}));
+  await page.goto(base+'play.html?game=memory');
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 4');
+  assert.equal(await page.locator('#pause').textContent(),'Resume');
+  await page.locator('#pause').click();
+  await page.locator('#game').focus();
+  await page.keyboard.press('Space');await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 5',{},{timeout:5000});
+  assert.equal(await page.locator('#highest').textContent(),'Highest 5');
+  await page.reload();await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 5');
+  assert.equal(await page.locator('#pause').textContent(),'Resume');
+  assert.equal(await page.locator('#score').textContent(),'Score 2000');
+  await page.goto(base+'games.html');
+  await page.waitForFunction(()=>document.body.textContent.includes('Level 5 · Highest 5 · Best 2000'));
+  await page.evaluate(()=>PBProgress.save('arena-lander',{level:7,highest:7,entry:1000,score:1000,best:1000,ended:false,advance:false,state:{x:700,y:459,vx:0,vy:5,a:0,fuel:90,pad:700,landed:false}}));
+  await page.goto(base+'arena.html?game=lander');
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 7');
+  await page.locator('#pause').click();
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 8',{},{timeout:5000});
+  await page.reload();await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 8');
+  assert.equal(await page.locator('#pause').textContent(),'Resume');
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
