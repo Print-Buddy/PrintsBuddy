@@ -59,7 +59,7 @@
     </style>
 <meta name="description" content="Play retro Snake with keyboard or mobile controls in the PrintBuddy arcade.">
 <link rel="stylesheet" href="assets/css/printbuddy.css">
-</head>
+<style>.classic-fullscreen{position:fixed;right:16px;bottom:16px;z-index:1000;background:#0f766e;color:white;border:1px solid #5eead4;padding:10px 14px;border-radius:8px;font:inherit;font-weight:bold;cursor:pointer}main:fullscreen{background:#132923;overflow:auto;width:100%;min-height:100%;padding:14px}main:fullscreen .classic-fullscreen{position:fixed} @media(max-width:480px){.classic-fullscreen{right:8px;bottom:8px;padding:8px}}</style></head>
 <body class="pb-legacy">
     <header>
         <nav>
@@ -119,6 +119,7 @@
         let score = 0;
         let gameLoop;
         let isGameOver = false;
+        let turnLocked = false;
 
         function initGame() {
             snake = [
@@ -126,6 +127,7 @@
             ];
             dx = 0;
             dy = 0;
+            turnLocked = false;
             score = 0;
             scoreElement.innerText = score;
             isGameOver = false;
@@ -135,8 +137,11 @@
         }
 
         function drawGame() {
+            if (document.hidden) return;
+            turnLocked = false;
             clearScreen();
             if (isGameOver) {
+                clearInterval(gameLoop);
                 ctx.fillStyle = "white";
                 ctx.font = "30px Inter";
                 ctx.textAlign = "center";
@@ -207,21 +212,19 @@
         }
 
         function placeFood() {
-            foodX = Math.floor(Math.random() * tileCount);
-            foodY = Math.floor(Math.random() * tileCount);
-
-            // Ensure food doesn't spawn on snake
-            snake.forEach(part => {
-                if (part.x === foodX && part.y === foodY) placeFood();
-            });
+            const free=[]; for(let y=0;y<tileCount;y++) for(let x=0;x<tileCount;x++) if(!snake.some(p=>p.x===x&&p.y===y)) free.push({x,y});
+            if(!free.length){isGameOver=true;foodX=foodY=-1;return;}
+            const p=free[Math.floor(Math.random()*free.length)];foodX=p.x;foodY=p.y;
         }
 
         function changeDirection(newDx, newDy) {
+            if (!snake.length || isGameOver || turnLocked) return;
             // Prevent 180 degree turns
             if ((newDx === 1 && dx === -1) || (newDx === -1 && dx === 1) ||
                 (newDy === 1 && dy === -1) || (newDy === -1 && dy === 1)) {
                 return;
             }
+            turnLocked = true;
             // Start game if hasn't started
             if(dx === 0 && dy === 0 && !isGameOver) {
                 dx = newDx; dy = newDy;
@@ -233,6 +236,7 @@
 
         // Keyboard Controls
         document.addEventListener('keydown', (e) => {
+            if(e.key.startsWith('Arrow'))e.preventDefault();
             if (e.key === 'ArrowUp' || e.key === 'w') changeDirection(0, -1);
             if (e.key === 'ArrowDown' || e.key === 's') changeDirection(0, 1);
             if (e.key === 'ArrowLeft' || e.key === 'a') changeDirection(-1, 0);
@@ -255,5 +259,5 @@
         ctx.fillText("Press Start to Play", canvas.width / 2, canvas.height / 2);
 
     </script>
-</body>
+<script src="js/classic-controls.js" defer></script></body>
 </html>
