@@ -23,6 +23,9 @@ jobs:
           node-version: '22'
       - name: Generate catalog
         run: python3 tools/build_catalog.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Generate gallery previews
         run: |
           python3 -m pip install Pillow==11.3.0
