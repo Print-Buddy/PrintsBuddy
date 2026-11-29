@@ -156,8 +156,8 @@ try{
   assert.equal(await page.locator('#pause').textContent(),'Resume');
   await page.locator('#pause').click();
   await page.locator('#game').focus();
-  await page.keyboard.press('Space');await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
-  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 5',{},{timeout:5000});
+  await page.keyboard.press('Space');await page.waitForTimeout(100);await page.keyboard.press('ArrowRight');await page.waitForTimeout(100);await page.keyboard.press('Space');
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 5',null,{timeout:5000});
   assert.equal(await page.locator('#highest').textContent(),'Highest 5');
   await page.reload();await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 5');
   assert.equal(await page.locator('#pause').textContent(),'Resume');
@@ -168,9 +168,25 @@ try{
   await page.goto(base+'arena.html?game=lander');
   await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 7');
   await page.locator('#pause').click();
-  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 8',{},{timeout:5000});
+  await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 8',null,{timeout:5000});
   await page.reload();await page.waitForFunction(()=>document.getElementById('level').textContent==='Level 8');
   assert.equal(await page.locator('#pause').textContent(),'Resume');
+  await page.goto(base+'games.html');
+  await page.evaluate(()=>PBProgress.save('classic-2048',{level:8,highest:8,score:900,best:950,entry:0,ended:false,state:{board:[[256,2,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]}}));
+  await page.goto(base+'2048.html');
+  await page.waitForFunction(()=>document.getElementById('classic-record').textContent.includes('Level 8'));
+  assert.equal(await page.locator('#score').textContent(),'900');
+  await page.reload();assert.equal(await page.locator('#score').textContent(),'900');
+  await page.goto(base+'games.html');
+  await page.evaluate(()=>PBProgress.save('classic-snake',{level:3,highest:3,score:100,best:100,entry:0,ended:false,state:{snake:[{x:10,y:10},{x:9,y:10}],dx:1,dy:0,foodX:15,foodY:10}}));
+  await page.goto(base+'snake.html');await page.waitForFunction(()=>document.getElementById('classic-record').textContent.includes('Level 3'));
+  assert.equal(await page.locator('#score').textContent(),'100');
+  await page.reload();assert.equal(await page.locator('#score').textContent(),'100');
+  await page.goto(base+'games.html');
+  await page.evaluate(()=>PBProgress.save('classic-ttt',{level:9,highest:9,score:300,best:300,entry:0,ended:false,state:{board:['X','O','','','','','','',''],aiPending:false,roundDone:false}}));
+  await page.goto(base+'tic-tac-toe.html');await page.waitForFunction(()=>document.getElementById('classic-record').textContent.includes('Round 9'));
+  assert.equal(await page.locator('.cell').nth(0).textContent(),'X');assert.equal(await page.locator('.cell').nth(1).textContent(),'O');
+  console.log('Progress checks passed: memory and lander next-stage/reload, saved classic board, snake and tic-tac-toe round.');
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
