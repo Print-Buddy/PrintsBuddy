@@ -37,6 +37,9 @@ try {
     // Tap verifies the actual touch event path; sustained keyboard drives deterministic score test.
     assert(b&&b.width>30&&b.height>20);await page.locator('[data-key="ArrowRight"]').tap();
    }
+   await page.locator('#game').focus();
+   if(await page.locator('#pause').textContent()==='Resume')await page.locator('#pause').click();
+   await page.locator('#game').focus();
    await page.keyboard.down('ArrowRight');await page.waitForTimeout(850);await page.keyboard.up('ArrowRight');
    await page.waitForFunction(()=>Number(document.getElementById('score').textContent.split(' ').at(-1))>0);
    assert.deepEqual(errors,[],profile);
