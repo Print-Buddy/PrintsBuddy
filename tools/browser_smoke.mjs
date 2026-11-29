@@ -35,7 +35,7 @@ try{
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v3.2');return(await c.keys()).map(r=>new URL(r.url).pathname)});
+  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v3.3');return(await c.keys()).map(r=>new URL(r.url).pathname)});
   assert(cache.includes('/arena.html'));assert(!cache.some(x=>x.startsWith('/admin')));
   await page.context().setOffline(true);await page.goto(base+'arena.html?game=pool');
   await page.waitForFunction(()=>document.getElementById('title').textContent==='Physics Pool');

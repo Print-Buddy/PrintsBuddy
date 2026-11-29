@@ -1,4 +1,4 @@
-# PrintBuddy — Alumni edition
+# PrintBuddy — Former MNIT Jaipur startup (closed)
 
 A student-founded static website and original poster catalog. The earlier campus printing service was closed; the catalog and local size planner do not accept orders or payments.
 
@@ -20,7 +20,7 @@ GitHub Actions builds a scoped static artifact. Verify Pages source is GitHub Ac
 
 Firebase admin custom claim (admin: true) is required. Configure the claim through a trusted Firebase Admin SDK environment; never through browser JavaScript. Backend authorization and rules must be reviewed separately. Live authentication, provider configuration and analytics are not verified here. The new home page does not load the previous analytics tracking script; verification files remain.
 
-The December 4, 2026 alumni return is not a promise of printing availability, prices, delivery or payment processing.
+The December 4, 2026 degree-day visit is not a promise of printing availability, prices, delivery or payment processing.
 
 ## Gallery and arcade V3
 
