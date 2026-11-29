@@ -67,22 +67,32 @@ def loc():
 def commons(job):
     group,cat=job
     params={"action":"query","generator":"categorymembers","gcmtitle":"Category:"+cat,"gcmtype":"file","gcmlimit":"30","prop":"imageinfo","iiprop":"url|size|mime|timestamp|extmetadata","iiurlwidth":"400","iiextmetadatafilter":"Artist|Credit|LicenseShortName|LicenseUrl|DateTimeOriginal|ImageDescription|Restrictions","format":"json","formatversion":"2","maxlag":"5"}
-    d=get_json("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params))
-    result=[]
-    for p in d.get("query",{}).get("pages",[]):
+    endpoint="https://commons.wikimedia.org/w/api.php?"
+    d=get_json(endpoint+urllib.parse.urlencode(params))
+    pages=d.get("query",{}).get("pages",[])
+    # Categories often contain subcategories, not image files. Use a bounded file search as fallback.
+    if not pages:
+        for k in ("gcmtitle","gcmtype","gcmlimit"):params.pop(k,None)
+        params.update({"generator":"search","gsrnamespace":"6","gsrlimit":"24","gsrsearch":cat+" filetype:bitmap"})
+        d=get_json(endpoint+urllib.parse.urlencode(params))
+        pages=d.get("query",{}).get("pages",[])
+    result=[];rejected=Counter()
+    for p in pages:
         i=(p.get("imageinfo") or [{}])[0];m=i.get("extmetadata",{})
         val=lambda k:clean(m.get(k,{}).get("value",""),500)
         title=clean(p.get("title","").removeprefix("File:"))
-        if BLOCK.search(title+" "+val("ImageDescription")) or val("Restrictions"):continue
+        if BLOCK.search(title+" "+val("ImageDescription")) or val("Restrictions") not in ("","[]"):rejected["restricted"]+=1;continue
         rights=val("LicenseShortName");license=val("LicenseUrl");artist=val("Artist");credit=val("Credit")
-        if not re.fullmatch(r"(Public domain|CC0(?: 1\.0)?|CC BY(?:-SA)? [1-4]\.[05])",rights,re.I):continue
-        if not safe(license,{"creativecommons.org","www.creativecommons.org"}) and rights.lower()!="public domain":continue
-        if rights.lower()!="public domain" and not artist:continue
+        if not re.fullmatch(r"(Public domain|CC0(?: 1\.0)?|CC BY(?:-SA)? [1-4]\.[05])",rights,re.I):rejected["license"]+=1;continue
+        if license.startswith("http://creativecommons.org/"):license=license.replace("http://","https://",1)
+        if not safe(license,{"creativecommons.org","www.creativecommons.org"}) and rights.lower()!="public domain":rejected["license_url"]+=1;continue
+        if rights.lower()!="public domain" and not artist:rejected["creator"]+=1;continue
         if not license:license="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
         image=i.get("url","");preview=i.get("thumburl","");record=i.get("descriptionurl","")
-        if i.get("mime") not in ("image/jpeg","image/png","image/webp") or not safe(image,{"upload.wikimedia.org"}) or not safe(preview,{"upload.wikimedia.org"}) or not safe(record,{"commons.wikimedia.org"}) or min(i.get("width",0),i.get("height",0))<600:continue
+        if i.get("mime") not in ("image/jpeg","image/png","image/webp") or not safe(image,{"upload.wikimedia.org"}) or not safe(preview,{"upload.wikimedia.org"}) or not safe(record,{"commons.wikimedia.org"}) or min(i.get("width",0),i.get("height",0))<600:rejected["image"]+=1;continue
         date=val("DateTimeOriginal")
         result.append({"id":"commons-"+str(p["pageid"]),"title":title,"artist":artist or "Creator not recorded","credit":credit,"date":date,"year":year(date),"category":group,"source":"Wikimedia Commons","rights":rights,"license":license,"preview":preview,"image":image,"record":record,"added":i.get("timestamp",""),"width":i["width"],"height":i["height"]})
+    print("Commons category:",cat,"candidates",len(pages),"eligible",len(result),"rejected",dict(rejected))
     return result
 def met():
     result=[]
