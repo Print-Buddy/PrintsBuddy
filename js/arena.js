@@ -12,7 +12,7 @@ function persistBest(){const value=Math.floor(best);if(value>storedBest){try{loc
 window.addEventListener('pagehide',persistBest);
 function hud(msg){persistBest();$('score').textContent='Score '+Math.floor(score);$('best').textContent='Best '+Math.floor(best);$('status').textContent=msg}
 function spark(x,y,color,count=12){for(let i=0;i<count;i++)particles.push({x,y,vx:rand(-95,95),vy:rand(-110,20),life:rand(.2,.7),color});if(particles.length>180)particles.splice(0,particles.length-180)}
-function reset(){score=0;paused=ended=false;particles=[];elapsed=0;keys.clear();release=false;aimPointer=null;$('pause').textContent='Pause';
+function reset(){persistBest();score=0;paused=ended=false;acc=0;particles=[];elapsed=0;keys.clear();release=false;aimPointer=null;$('pause').textContent='Pause';
 if(mode==='rally')state={x:0,v:0,steer:0,z:0,traffic:Array.from({length:8},(_,i)=>({z:110+i*150,x:[-.65,0,.65][i%3],color:['#ff466e','#ffe183','#70dbff'][i%3]})),crash:0};
 if(mode==='lander')state={x:180,y:90,vx:45,vy:0,a:0,fuel:100,pad:rand(600,790),landed:false};
 if(mode==='pool')state={balls:[{x:235,y:270,vx:0,vy:0,r:13,c:'#f4f8ff',cue:true},...Array.from({length:10},(_,i)=>{let row=Math.floor((Math.sqrt(8*i+1)-1)/2),j=i-row*(row+1)/2;return{x:560+row*25,y:270+(j-row/2)*27,vx:0,vy:0,r:13,c:['#ffbe3e','#eb537c','#42c9d5','#8f80ff'][i%4]}})],angle:0,cool:0};
@@ -20,13 +20,13 @@ if(mode==='orbit')state={x:480,y:105,vx:112,vy:0,a:Math.PI/2,fuel:100,targets:Ar
 if(mode==='basket')state={ball:null,angle:-.95,power:0,charging:false,cool:0,made:false,shots:0};
 hud('Ready');canvas.focus({preventScroll:true})}
 function end(text){ended=true;hud(text);spark(W/2,H/2,'#ffd36a',30)}
-function down(k){keys.add(k)}function up(k){if(k==='Space'&&keys.has(k))release=true;keys.delete(k)}
+function down(k){if(!paused&&!ended)keys.add(k)}function up(k){if(k==='Space'&&keys.has(k))release=true;keys.delete(k)}
 const allowed=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'];
 window.addEventListener('keydown',e=>{if(allowed.includes(e.code)&&!e.target.closest('button,a')){e.preventDefault();down(e.code)}if(e.code==='Escape'&&!document.fullscreenElement){paused=true;$('pause').textContent='Resume'}});
-window.addEventListener('keyup',e=>up(e.code));window.addEventListener('blur',()=>{keys.clear();release=false;if(!ended){paused=true;$('pause').textContent='Resume'}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();release=false;paused=true;$('pause').textContent='Resume'}});
+window.addEventListener('keyup',e=>up(e.code));window.addEventListener('blur',()=>{keys.clear();release=false;aimPointer=null;if(!ended){paused=true;$('pause').textContent='Resume'}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();release=false;aimPointer=null;if(!ended)paused=true;$('pause').textContent='Resume'}});
 for(const b of document.querySelectorAll('[data-key]')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);down(b.dataset.key)});b.addEventListener('pointerup',()=>up(b.dataset.key));b.addEventListener('pointercancel',()=>{keys.delete(b.dataset.key)});b.addEventListener('lostpointercapture',()=>keys.delete(b.dataset.key))}
-$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';if(!paused)canvas.focus()};$('restart').onclick=reset;
+$('pause').onclick=()=>{if(ended)return;paused=!paused;keys.clear();release=false;aimPointer=null;$('pause').textContent=paused?'Resume':'Pause';if(!paused)canvas.focus()};$('restart').onclick=reset;
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('arena').requestFullscreen)await $('arena').requestFullscreen();else hud('Fullscreen unavailable on this browser')}catch{hud('Fullscreen unavailable')}};
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'});
 function pointer(e){let r=canvas.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H);return{x:(e.clientX-r.left-(r.width-W*scale)/2)/scale,y:(e.clientY-r.top-(r.height-H*scale)/2)/scale}}
@@ -34,7 +34,7 @@ function still(){return state.balls.every(b=>Math.hypot(b.vx,b.vy)<4)}
 function shootPool(x,y){let b=state.balls[0];if(!b||!still()||state.cool>0)return;let dx=x-b.x,dy=y-b.y,len=Math.hypot(dx,dy);if(len<5)return;let v=clamp(len*5,100,750);b.vx=dx/len*v;b.vy=dy/len*v;state.cool=.3}
 canvas.addEventListener('pointerdown',e=>{if(mode==='pool'&&!paused&&!ended&&still()){aimPointer=pointer(e);canvas.setPointerCapture(e.pointerId)}});
 canvas.addEventListener('pointermove',e=>{if(aimPointer)aimPointer=pointer(e)});
-canvas.addEventListener('pointerup',e=>{if(aimPointer){const p=pointer(e);aimPointer=null;shootPool(p.x,p.y)}});
+canvas.addEventListener('pointerup',e=>{if(aimPointer){const p=pointer(e);aimPointer=null;if(!paused&&!ended)shootPool(p.x,p.y)}});
 canvas.addEventListener('pointercancel',()=>{aimPointer=null});
 const held=k=>keys.has(k);
 function update(dt){elapsed+=dt;const s=state;

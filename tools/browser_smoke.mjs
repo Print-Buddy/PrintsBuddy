@@ -14,6 +14,17 @@ try{
   for(const id of ['hero','about','services','pricing','discounts','testimonials','faq','team','order','feedback']) assert.equal(await page.locator('#'+id).count(),1,id);
   await page.goto(base+'wall-of-buddy.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#cards article, #wall-collages-grid article').length===43);
+  assert.equal(await page.locator('#anime-grid article').count(),30);
+  assert.equal(await page.locator('#anime-grid a.anime-source').count(),30);
+  assert.equal(await page.locator('#anime-grid a[download]').count(),0);
+  await page.fill('#anime-search','gojo');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),4);
+  await page.selectOption('#anime-series','Naruto');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),0);
+  await page.fill('#anime-search','');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),6);
+  await page.selectOption('#anime-series','');
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),30);
   await page.selectOption('#filter','Collage kits');
   assert.equal(await page.locator('#wall-collages-grid article').count(),4);
   await page.locator('#wall-collages-grid button').first().click();
@@ -35,7 +46,7 @@ try{
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.0');return(await c.keys()).map(r=>new URL(r.url).pathname)});
+  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.1');return(await c.keys()).map(r=>new URL(r.url).pathname)});
   assert(cache.includes('/arena.html'));assert(!cache.some(x=>x.startsWith('/admin')));
   await page.context().setOffline(true);await page.goto(base+'arena.html?game=pool');
   await page.waitForFunction(()=>document.getElementById('title').textContent==='Physics Pool');
@@ -64,6 +75,7 @@ try{
   assert((await page.locator('#whatsapp').getAttribute('href')).startsWith('https://wa.me/'));
   await page.fill('#message','Updated feedback');assert.equal(await page.locator('#whatsapp').isVisible(),false);
   await page.goto(base+'wall-of-buddy.html');
+  await page.selectOption('#museum-source','aic');
   await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({headers:{'access-control-allow-origin':'*'},json:{data:[{id:123,title:'Test open art',artist_title:'Test artist',image_id:'1234-abcd',is_public_domain:true},{id:124,title:'Restricted',image_id:'1234-abce',is_public_domain:false}],pagination:{total_pages:1}}}));
   await page.locator('#museum-load').click();
   await page.waitForFunction(()=>document.querySelectorAll('#museum-cards article').length===1);
@@ -74,9 +86,33 @@ try{
   await page.locator('#museum-load').click();await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
   assert.equal(await page.locator('#museum-cards article').count(),1);
   assert.equal(await page.locator('#museum-cards a').last().getAttribute('href'),'https://images.metmuseum.org/original.jpg');
+  await page.unroute('https://api.artic.edu/api/v1/artworks/search?*');
+  await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'Forbidden'}));
+  await page.selectOption('#museum-source','aic');await page.locator('#museum-load').click();
+  await page.locator('#museum-fallback').waitFor();await page.locator('#museum-fallback').click();
+  await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
+  assert.equal(await page.locator('#museum-source').inputValue(),'met');
   await page.goto(base+'play.html?game=math');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await page.context().setOffline(true);await page.goto(base+'play.html?game=maze');await page.waitForFunction(()=>document.getElementById('title').textContent==='Maze Escape');await page.context().setOffline(false);
+  // Cold navigations with network disabled after initial arcade cache installation.
+  await page.context().setOffline(true);
+  for(const path of ['games.html','2048.html','snake.html','tic-tac-toe.html']){
+    await page.goto(base+path,{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('link[href="assets/css/arcade-local.css"]').count(),1,path);
+    assert.equal(await page.locator('script[src*="tailwindcss.com"]').count(),0,path);
+    if(path!=='games.html')await page.locator('.classic-fullscreen').waitFor();
+  }
+  assert.equal(await page.locator('.cell').count(),9);
+  await page.locator('.cell').first().click();
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cell')).some(e=>e.textContent==='O'));
+  await page.goto(base+'snake.html');await page.locator('#restart-btn').click();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(300);
+  await page.goto(base+'2048.html');assert.equal(await page.locator('.grid-cell').count(),16);
+  for(const [mode,title] of labs){await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(t=>document.getElementById('title').textContent===t,title)}
+  for(const mode of ['rally','lander','pool','basket','orbit']){await page.goto(base+'arena.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0)}
+  await page.context().setOffline(false);
   assert.deepEqual(errors,[]);
-  console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, offline arcade.');
+  console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
