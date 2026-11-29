@@ -3,7 +3,7 @@
     "id": "anime-01",
     "title": "Gojo Satoru - Limitless",
     "category": "Anime references",
-    "description": "High-quality A4 poster of Gojo Satoru from Jujutsu Kaisen.",
+    "description": "Original archive poster labeled Gojo Satoru — the depicted character does not match the label. Reference only.",
     "source": "assets/images/posters/gojo-satoru.jpg",
     "available": true,
     "kind": "legacy"
@@ -316,7 +316,7 @@
     "title": "Motivational wall collage",
     "category": "Collage kits",
     "description": "5 archived preview pieces",
-    "source": "assets/images/collages/motivate/01.jpg",
+    "source": "assets/images/collages/Motivat-preview.jpg",
     "pieces": [
       "assets/images/collages/motivate/01.jpg",
       "assets/images/collages/motivate/02.jpg",
@@ -386,6 +386,33 @@
     "category": "Campus archive",
     "source": "assets/images/posters/Gemini_Generated_Image_gin7togin7togin7.png",
     "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "motivate-01",
+    "title": "Quitters Never Win",
+    "category": "Motivational posters",
+    "description": "Original campus archive typography poster preview. Rights not verified.",
+    "source": "assets/images/collages/motivate/01.jpg",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "motivate-02",
+    "title": "Just Be Awesome",
+    "category": "Motivational posters",
+    "description": "Original campus archive typography poster preview. Rights not verified.",
+    "source": "assets/images/collages/motivate/02.jpg",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "motivate-05",
+    "title": "FOCUS — Follow One Course Until Successful",
+    "category": "Motivational posters",
+    "description": "Original campus archive typography poster preview. Rights not verified.",
+    "source": "assets/images/collages/motivate/05.jpg",
     "available": true,
     "kind": "legacy"
   }
