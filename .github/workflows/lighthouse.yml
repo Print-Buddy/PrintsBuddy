@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Generate catalog
+        run: python3 tools/build_catalog.py
       - name: Audit home page
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/printbuddy-http.log 2>&1 &
