@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
 
 permissions:
   contents: read
@@ -28,6 +30,20 @@ jobs:
           python3 tools/build_gallery.py
       - name: Build real open-access poster library
         run: python3 tools/build_poster_library.py
+      - name: Restore last successful source snapshots
+        uses: actions/cache/restore@v4
+        with:
+          path: .poster-source-cache
+          key: poster-source-v6-${{ github.run_id }}
+          restore-keys: poster-source-v6-
+      - name: Generate multi-source discovery and dated SEO pages
+        run: python3 tools/build_discover.py
+      - name: Save source snapshots
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: .poster-source-cache
+          key: poster-source-v6-${{ github.run_id }}
       - name: Validate static site
         run: python3 tools/check_site.py
       - name: Prepare public artifact
@@ -36,7 +52,7 @@ jobs:
           cp -- *.html sw.js ads.txt robots.txt sitemap.xml _site/
           mkdir -p _site/assets
           cp -R -- assets/css assets/gallery-previews assets/gallery-data.json _site/assets/
-          cp -R -- js admin catalog poster-library _site/
+          cp -R -- js admin catalog poster-library discover _site/
           touch _site/.nojekyll
       - uses: actions/setup-node@v4
         with:
