@@ -106,23 +106,8 @@
         </section>
     <section id="museum"><h2>More Posters &amp; Museum Art</h2><p class="text-center mb-4">Explore real public-domain museum artwork. Each result links to its original record; loading depends on the museum API.</p><div class="text-center mb-4"><label for="museum-theme">Theme: </label><select id="museum-theme" class="p-2 bg-gray-700 rounded"><option value="landscape">Landscape</option><option value="Japanese print">Japanese prints</option><option value="poster">Vintage posters</option><option value="botanical">Botanical</option><option value="impressionism">Impressionism</option><option value="portrait">Portraits</option><option value="architecture">Architecture</option></select> <button class="whatsapp-btn" id="museum-load">Explore artwork</button></div><p id="museum-status" role="status" class="text-center"></p><div id="museum-cards" class="gallery-grid"></div><button class="whatsapp-btn" id="museum-more" hidden>Load more</button></section><section class="text-center"><a class="whatsapp-btn" href="custom-poster.html">Custom Poster Sizes</a> <a class="whatsapp-btn" href="catalog/index.html">Original Vector Art (Optional)</a></section></main>
 
-    <div id="imageModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn">&times;</span>
-            <h3 id="modal-title" class="text-2xl font-bold mb-2"></h3>
-            <p id="modal-price" class="text-xl font-semibold mb-4"></p>
-            <div id="modal-image-container"></div>
-            <div id="modal-collage-grid"></div>
-            <p id="modal-description"></p>
-            <div class="modal-buttons">
-                <a id="download-btn" class="download-btn" href="#" download>Download Image</a>
-                <a id="modal-whatsapp-btn" href="#" class="whatsapp-btn" target="_blank">Order on WhatsApp</a>
-            </div>
-            <p class="instruction-text">Tip: Download the image and attach it in WhatsApp for faster service!</p>
-        </div>
-    </div>
-
-    <footer>
+    <dialog id="preview" class="modal-content"><div class="preview-top"><h3 id="preview-title" class="text-2xl font-bold mb-2"></h3><button id="preview-close" class="close-btn" aria-label="Close preview">×</button></div><div id="preview-images" class="preview-images"></div><p id="preview-desc"></p><p id="preview-rights" class="instruction-text"></p><a id="preview-size" class="whatsapp-btn" href="custom-poster.html">Plan Custom Size</a></dialog>
+<footer>
         <p> MNIT Jaipur</p>
         <p>Campus archive · 2026</p>
         <p><a href="games.html">Play Arcade</a></p>
