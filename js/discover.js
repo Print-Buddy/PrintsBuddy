@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),grid=$('dc-grid'),status=$('dc-status');
 const q=$('dc-query'),theme=$('dc-theme'),year=$('dc-year'),source=$('dc-source');
 const mk=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 let promise,items=[],page=0,token=0,active=false,spinTimer=null,spinIndex=0;
-const hosts=new Set(['www.nga.gov','api.nga.gov','images.nga.gov','media.nga.gov','tile.loc.gov','www.loc.gov','loc.gov','lccn.loc.gov','commons.wikimedia.org','upload.wikimedia.org','creativecommons.org','www.creativecommons.org','displate.com','cdn.displate.com','www.metmuseum.org','images.metmuseum.org','www.artic.edu']);
+const hosts=new Set(['www.nga.gov','api.nga.gov','images.nga.gov','media.nga.gov','tile.loc.gov','www.loc.gov','loc.gov','lccn.loc.gov','commons.wikimedia.org','upload.wikimedia.org','thumb.wikimedia.org','creativecommons.org','www.creativecommons.org','displate.com','cdn.displate.com','www.metmuseum.org','images.metmuseum.org','www.artic.edu']);
 function safe(url){try{const u=new URL(url,location.href);return u.protocol==='https:'&&hosts.has(u.hostname)?u.href:null}catch{return null}}
 function preview(a){return /^thumbs\/(?:nga|met|aic)-\d+\.webp$/.test(a.local_preview||'')?a.local_preview:safe(a.preview)}
 function link(label,url,cls){const a=mk('a',label,cls);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
