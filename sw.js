@@ -1,5 +1,5 @@
 /* Cache only public arcade assets, never admin pages or external images. */
-const CACHE='printbuddy-arcade-v3.2';
+const CACHE='printbuddy-arcade-v3.3';
 const scope=new URL(self.registration.scope);
 const assets=['arena.html','games.html','js/arena.js','assets/css/arena.css','assets/css/printbuddy.css'].map(x=>new URL(x,scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));
