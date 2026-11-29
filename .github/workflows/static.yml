@@ -17,13 +17,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Generate catalog and SEO sitemap
+        run: python3 tools/build_catalog.py
       - name: Validate static site
         run: python3 tools/check_site.py
       - name: Prepare public artifact
         run: |
           mkdir -p _site
           cp -- *.html ads.txt robots.txt sitemap.xml _site/
-          cp -R -- assets js admin _site/
+          mkdir -p _site/assets
+          cp -R -- assets/css _site/assets/
+          cp -R -- js admin catalog _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
