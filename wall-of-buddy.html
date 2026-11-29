@@ -1,1 +1,132 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wall of Buddy | Anime references, photo posters &amp; collage kits | PrintBuddy</title><meta name="description" content="Explore the original Wall of Buddy poster gallery: anime reference titles, photography, vintage collage kits, public-domain museum prints and custom sizes for hostel rooms."><link rel="stylesheet" href="assets/css/printbuddy.css"><link rel="stylesheet" href="assets/css/gallery.css"></head><body class="pb"><a class="pb-skip" href="#main">Skip to content</a><header class="pb-header"><nav class="pb-nav"><a class="pb-brand" href="index.html">Print<span>Buddy.</span></a><div class="pb-links"><a href="wall-of-buddy.html">Wall of Buddy</a><a href="custom-poster.html">Custom posters</a><a href="games.html">Arcade</a></div></nav></header><main class="pb-wrap" id="main"><section class="pb-section gallery-intro"><p class="pb-kicker">The original gallery · campus archive</p><h1>Wall of Buddy.</h1><p>Make your hostel room your own. Explore photographic posters, vintage collage kits, anime references and real public-domain museum art.</p><div class="pb-actions"><a class="pb-button" href="#gallery">Browse posters</a><a class="pb-button secondary" href="custom-poster.html">Custom sizes</a><a class="pb-button secondary" href="catalog/index.html">Original vector art</a></div></section><section id="gallery" class="pb-section"><h2>Posters &amp; collage kits</h2><p>Archived previews are for reference only; rights and printing availability are unverified. No downloads or purchases of third-party artwork are offered here.</p><div class="gallery-toolbar"><label>Search posters<input id="search" class="pb-search" type="search" placeholder="Anime, space, vintage, nature…"></label><label>Collection<select id="filter" class="pb-search"><option value="">All collections</option><option>Anime references</option><option>Photography</option><option>Spiritual references</option><option>Collage kits</option><option>Campus archive</option></select></label></div><p id="count" role="status">Loading archive…</p><div id="cards" class="pb-grid photo-grid"></div><noscript>Enable JavaScript to browse the archive, or <a href="catalog/index.html">view the static original art collections</a>.</noscript></section><section class="pb-section" id="museum"><p class="pb-kicker">Real fine art · open access</p><h2>Discover museum posters</h2><p>Browse public-domain artwork from the Art Institute of Chicago. Each result links to its original museum record. Availability depends on the museum API.</p><div class="gallery-toolbar"><label>Art theme<select class="pb-search" id="museum-theme"><option value="landscape">Landscape</option><option value="Japanese print">Japanese prints</option><option value="poster">Vintage posters</option><option value="botanical">Botanical</option><option value="impressionism">Impressionism</option><option value="portrait">Portraits</option><option value="architecture">Architecture</option></select></label><button class="pb-button" id="museum-load">Explore artwork</button></div><p id="museum-status" role="status"></p><div id="museum-cards" class="pb-grid photo-grid"></div><button class="pb-button secondary" id="museum-more" hidden>Load more</button></section></main><dialog id="preview"><div class="preview-top"><h2 id="preview-title"></h2><button id="preview-close" aria-label="Close preview">✕</button></div><div id="preview-images" class="preview-images"></div><p id="preview-desc"></p><p id="preview-rights"></p><a id="preview-size" class="pb-button" href="custom-poster.html">Plan custom size</a></dialog><footer class="pb-footer"><div class="pb-wrap">PrintBuddy · MNIT Jaipur alumni project · Reference gallery only.</div></footer><script src="js/gallery.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="Print$Buddy's Wall of Buddy - Explore our collection of anime posters, wall collages, and custom prints from the MNIT Jaipur campus archive.">
+    <meta name="keywords" content="mnit printing, printbuddy, connect with print$buddy, pprinting, MNIT Jaipur printing, student printing, late night printing, anime posters">
+    <meta property="og:title" content="Wall of Buddy - Print$Buddy @ MNIT Jaipur">
+    <meta property="og:description" content="Explore our collection of anime posters, wall collages, and custom prints from the MNIT Jaipur campus archive.">
+    <meta property="og:image" content="https://i.ibb.co/NdzKLZMD/photo-2025-08-29-16-57-25.jpg">
+    <meta property="og:url" content="https://print-buddy.github.io/PrintsBuddy/wall-of-buddy.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Wall of Buddy - Print$Buddy @ MNIT Jaipur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1F2937;
+            color: #F3F4F6 !important;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        header { background: linear-gradient(90deg, #0D9488, #1E3A8A); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); }
+        nav { max-width: 1400px; margin: 0 auto; padding: 1rem; display: flex; justify-content: space-between; align-items: center; position: relative; }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FBBF24 !important;
+            display: flex;
+            align-items: center;
+        }
+        nav ul { display: flex; list-style: none; gap: 1rem; flex-direction: row; }
+        nav a { color: #F3F4F6 !important; text-decoration: none; font-weight: 600; transition: color 0.3s ease; }
+        nav a:hover { color: #FBBF24 !important; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); }
+        .hamburger span { width: 25px; height: 3px; background: #F3F4F6; margin: 2px 0; transition: all 0.3s ease; }
+        .nav-active { display: flex !important; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #1E3A8A; padding: 1rem; z-index: 999; }
+        section { max-width: 1400px; margin: 3rem auto; padding: 0 1rem; }
+        h2 { font-size: 2rem; font-weight: 700; color: #FBBF24 !important; text-align: center; margin-bottom: 2rem; }
+        h3.section-subtitle { font-size: 1.5rem; font-weight: 600; color: #0D9488 !important; text-align: center; margin-top: 2.5rem; margin-bottom: 1.5rem; }
+        .whatsapp-btn { background-color: #FBBF24; color: #1E3A8A !important; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: transform 0.3s ease, background-color 0.3s ease; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+        .whatsapp-btn:hover { background-color: #EC4899; transform: scale(1.05); }
+        footer { background: linear-gradient(90deg, #1E3A8A, #0D9488); color: #F3F4F6 !important; text-align: center; padding: 2rem 1rem; margin-top: 3rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+        .gallery-item { background: #374151; border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; position: relative; }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3); }
+        .gallery-item img { width: 100%; height: 350px; object-fit: cover; }
+        .gallery-item .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0, 0, 0, 0.7); color: #fff; padding: 0.75rem; text-align: center; font-weight: 600; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .overlay { opacity: 1; }
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.9); align-items: center; justify-content: center; }
+        .modal-content { background-color: #2d3748; margin: auto; padding: 20px; border-radius: 10px; width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; position: relative; text-align: center; }
+        .close-btn { color: #aaa; position: absolute; top: 10px; right: 25px; font-size: 35px; font-weight: bold; cursor: pointer; }
+        .close-btn:hover, .close-btn:focus { color: #FBBF24; text-decoration: none; }
+        #modal-image-container img { max-width: 100%; max-height: 55vh; border-radius: 8px; margin: 0 auto 1rem; }
+        #modal-collage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; max-height: 55vh; overflow-y: auto; margin-bottom: 1rem; padding: 10px; background: #1f2937; border-radius: 8px; }
+        #modal-collage-grid img { width: 100%; border-radius: 5px; cursor: pointer; transition: transform 0.2s ease; }
+        #modal-collage-grid img:hover { transform: scale(1.05); }
+        #modal-title { color: #0D9488 !important; }
+        #modal-price { color: #FBBF24 !important; }
+        #modal-description { margin-top: 1rem; margin-bottom: 1.5rem; font-size: 1.1rem; color: #cbd5e0; text-align: left; }
+        .modal-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .download-btn { background-color: #4B5563; color: #F3F4F6 !important; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: background-color 0.3s ease; }
+        .download-btn:hover { background-color: #6B7280; }
+        .instruction-text { margin-top: 1.5rem; color: #9CA3AF; font-style: italic; }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; flex-direction: column; width: 100%; }
+            .hamburger { display: flex; }
+            .nav-active { display: flex !important; }
+            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+            .gallery-item img { height: 250px; }
+        }
+     .gallery-item{display:block;width:100%;text-align:left;color:inherit;border:0}.gallery-item .overlay{position:static;opacity:1;background:#111827;padding:.75rem;text-align:center}.gallery-item img{display:block;object-fit:contain;background:#111827}.photo-placeholder{height:350px;display:grid;place-items:center;padding:12px;background:#374151;text-align:center}.preview-images{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.preview-images img{max-width:100%;max-height:55vh;object-fit:contain}.preview-images.multi img{width:calc(33% - 8px);height:180px;object-fit:contain}.preview-top{padding-right:35px}dialog.modal-content{color:#F3F4F6;border:1px solid #4B5563}dialog::backdrop{background:#000c} [hidden]{display:none!important} button:focus-visible,a:focus-visible,.hamburger:focus-visible{outline:3px solid #FBBF24;outline-offset:3px} @media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.gallery-item img,.photo-placeholder{height:240px}.preview-images.multi img{width:calc(50% - 8px)}} @media(prefers-reduced-motion:reduce){.gallery-item{transition:none}} </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><img src="https://i.ibb.co/NdzKLZMD/photo-2025-08-29-16-57-25.jpg" alt="Print$Buddy Logo" style="height: 40px; display: inline-block; margin-right: 10px;">Print$Buddy 🖨️</div>
+            <div class="hamburger" role="button" tabindex="0" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#pricing">Pricing</a></li>
+                <li><a href="index.html#team">Team</a></li>
+                <li><a href="games.html">Games</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="wall-of-buddy">
+            <h1 class="text-4xl font-bold text-yellow-400 text-center mb-8">The Wall of Buddy</h1>
+            <p class="text-center mb-8 max-w-3xl mx-auto">Explore our curated collection of posters and collages. Find the perfect design to personalize your space. Click any poster to see its preview. Archived artwork is for reference; printing rights and availability are not verified.</p>
+            
+            <label for="search" class="block text-center mb-2">Search posters</label><input type="search" id="search" placeholder="Search posters by title or character..." class="w-full max-w-md mx-auto block mb-8 p-3 rounded bg-gray-700 text-white border border-gray-600 focus:outline-none focus:border-yellow-400 placeholder-gray-400 shadow-md">
+
+            <div class="text-center mb-4"><label for="filter">Collection: </label><select id="filter" class="p-2 bg-gray-700 text-white rounded"><option value="">All collections</option><option>Anime references</option><option>Photography</option><option>Spiritual references</option><option>Collage kits</option><option>Campus archive</option></select></div><p id="count" class="text-center" role="status">Loading archive…</p><h3 class="section-subtitle" id="posters-heading">Posters &amp; Art Prints</h3>
+            <div id="cards" class="gallery-grid"></div>
+            
+            <h3 id="collages-heading" class="section-subtitle">Wall Collage Kits</h3>
+            <div id="wall-collages-grid" class="gallery-grid"></div>
+        </section>
+    <section id="museum"><h2>More Posters &amp; Museum Art</h2><p class="text-center mb-4">Explore real public-domain museum artwork. Each result links to its original record; loading depends on the museum API.</p><div class="text-center mb-4"><label for="museum-theme">Theme: </label><select id="museum-theme" class="p-2 bg-gray-700 rounded"><option value="landscape">Landscape</option><option value="Japanese print">Japanese prints</option><option value="poster">Vintage posters</option><option value="botanical">Botanical</option><option value="impressionism">Impressionism</option><option value="portrait">Portraits</option><option value="architecture">Architecture</option></select> <button class="whatsapp-btn" id="museum-load">Explore artwork</button></div><p id="museum-status" role="status" class="text-center"></p><div id="museum-cards" class="gallery-grid"></div><button class="whatsapp-btn" id="museum-more" hidden>Load more</button></section><section class="text-center"><a class="whatsapp-btn" href="custom-poster.html">Custom Poster Sizes</a> <a class="whatsapp-btn" href="catalog/index.html">Original Vector Art (Optional)</a></section></main>
+
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="modal-title" class="text-2xl font-bold mb-2"></h3>
+            <p id="modal-price" class="text-xl font-semibold mb-4"></p>
+            <div id="modal-image-container"></div>
+            <div id="modal-collage-grid"></div>
+            <p id="modal-description"></p>
+            <div class="modal-buttons">
+                <a id="download-btn" class="download-btn" href="#" download>Download Image</a>
+                <a id="modal-whatsapp-btn" href="#" class="whatsapp-btn" target="_blank">Order on WhatsApp</a>
+            </div>
+            <p class="instruction-text">Tip: Download the image and attach it in WhatsApp for faster service!</p>
+        </div>
+    </div>
+
+    <footer>
+        <p> MNIT Jaipur</p>
+        <p>Campus archive · 2026</p>
+        <p><a href="games.html">Play Arcade</a></p>
+        <p>&copy; 2024 Print$Buddy. All rights reserved.</p>
+    </footer>
+
+<script src="js/gallery.js" defer></script></body></html>
