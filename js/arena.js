@@ -6,8 +6,11 @@ $('title').textContent=modes[mode][0];$('help').textContent=modes[mode][1];
 const keys=new Set(),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),rand=(a,b)=>a+Math.random()*(b-a);
 let state,score=0,best=0,paused=false,ended=false,particles=[],elapsed=0,acc=0,last=0,release=false,aimPointer=null;
 try{best=Number(localStorage.getItem('pb-best-'+mode))||0}catch{}
-function points(n){score+=n;if(score>best){best=score;try{localStorage.setItem('pb-best-'+mode,String(best))}catch{}}}
-function hud(msg){$('score').textContent='Score '+Math.floor(score);$('best').textContent='Best '+Math.floor(best);$('status').textContent=msg}
+let storedBest=Math.floor(best);
+function points(n){score+=n;if(score>best)best=score}
+function persistBest(){const value=Math.floor(best);if(value>storedBest){try{localStorage.setItem('pb-best-'+mode,String(value));storedBest=value}catch{}}}
+window.addEventListener('pagehide',persistBest);
+function hud(msg){persistBest();$('score').textContent='Score '+Math.floor(score);$('best').textContent='Best '+Math.floor(best);$('status').textContent=msg}
 function spark(x,y,color,count=12){for(let i=0;i<count;i++)particles.push({x,y,vx:rand(-95,95),vy:rand(-110,20),life:rand(.2,.7),color});if(particles.length>180)particles.splice(0,particles.length-180)}
 function reset(){score=0;paused=ended=false;particles=[];elapsed=0;keys.clear();release=false;aimPointer=null;$('pause').textContent='Pause';
 if(mode==='rally')state={x:0,v:0,steer:0,z:0,traffic:Array.from({length:8},(_,i)=>({z:110+i*150,x:[-.65,0,.65][i%3],color:['#ff466e','#ffe183','#70dbff'][i%3]})),crash:0};
