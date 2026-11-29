@@ -1,0 +1,392 @@
+[
+  {
+    "id": "anime-01",
+    "title": "Gojo Satoru - Limitless",
+    "category": "Anime references",
+    "description": "High-quality A4 poster of Gojo Satoru from Jujutsu Kaisen.",
+    "source": "assets/images/posters/gojo-satoru.jpg",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-02",
+    "title": "Zoro - Three Sword Style",
+    "category": "Anime references",
+    "description": "Dynamic Zoro poster from One Piece.",
+    "source": "assets/images/posters/zoro.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "movie-01",
+    "title": "Lord Shiva - Mahakal",
+    "category": "Spiritual references",
+    "description": "Animated Lord Shiva Religious|Mahakal",
+    "source": "assets/images/posters/interstellar.jpg",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-03",
+    "title": "Levi Ackerman - Humanity's Strongest",
+    "category": "Anime references",
+    "description": "A sleek and powerful poster of Captain Levi from Attack on Titan.",
+    "source": "assets/images/posters/levi-ackerman.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-04",
+    "title": "Naruto - Sage Mode",
+    "category": "Anime references",
+    "description": "Feel the power of Mount Myoboku with this Naruto Sage Mode poster.",
+    "source": "assets/images/posters/naruto-sage.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-05",
+    "title": "Chainsaw Man - Public Safety Devil Hunter",
+    "category": "Anime references",
+    "description": "A visceral and stylish poster of Denji as Chainsaw Man.",
+    "source": "assets/images/posters/chainsaw-man.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-06",
+    "title": "Death Note - Justice",
+    "category": "Anime references",
+    "description": "A dark, thought-provoking poster featuring Light and Ryuk.",
+    "source": "assets/images/posters/death-note.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-07",
+    "title": "Anya Forger - Spy x Family",
+    "category": "Anime references",
+    "description": "A charming and adorable poster of Anya from the hit series Spy x Family. Heh.",
+    "source": "assets/images/posters/anya-forger.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "anime-08",
+    "title": "Itachi Uchiha - Mangekyo Sharingan",
+    "category": "Anime references",
+    "description": "A powerful poster of the legendary Itachi Uchiha and his iconic Sharingan.",
+    "source": "assets/images/posters/itachi-uchiha.jpg",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "hd-01",
+    "title": "Neon Cyberpunk Cityscape",
+    "category": "Photography",
+    "description": "Stunning HD cyberpunk city glowing with neon lights.",
+    "source": "https://images.unsplash.com/photo-1515630278258-407f66498911?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-02",
+    "title": "Deep Space Galaxy",
+    "category": "Photography",
+    "description": "Mesmerizing deep space galaxy and nebulae.",
+    "source": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-03",
+    "title": "Misty Pine Forest",
+    "category": "Photography",
+    "description": "Serene and moody misty pine forest in HD.",
+    "source": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-04",
+    "title": "Abstract Fluid Art",
+    "category": "Photography",
+    "description": "Vibrant and modern abstract fluid art.",
+    "source": "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-05",
+    "title": "Retro Synthwave Sun",
+    "category": "Photography",
+    "description": "Nostalgic retro 80s synthwave aesthetic.",
+    "source": "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-06",
+    "title": "Minimalist Mountain Peak",
+    "category": "Photography",
+    "description": "Clean, minimalist majestic snowy mountain peak.",
+    "source": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-07",
+    "title": "Tokyo Night Rain",
+    "category": "Photography",
+    "description": "Cinematic Tokyo streets in the rain at night.",
+    "source": "https://images.unsplash.com/photo-1542931287-023b922fa89b?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-08",
+    "title": "Astronaut in Space",
+    "category": "Photography",
+    "description": "Incredible HD shot of an astronaut floating in space.",
+    "source": "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-09",
+    "title": "Classic Sports Car",
+    "category": "Photography",
+    "description": "Sleek classic sports car in high definition.",
+    "source": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-10",
+    "title": "Sunset Over Ocean",
+    "category": "Photography",
+    "description": "Beautiful and calming tropical sunset over the ocean.",
+    "source": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-11",
+    "title": "Roaring Lion",
+    "category": "Photography",
+    "description": "Majestic portrait of a lion in black and white.",
+    "source": "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-12",
+    "title": "Cozy Coffee Aesthetic",
+    "category": "Photography",
+    "description": "Warm and cozy coffee shop aesthetic.",
+    "source": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-13",
+    "title": "Fighter Jet",
+    "category": "Photography",
+    "description": "High-speed fighter jet tearing through the sky.",
+    "source": "https://images.unsplash.com/photo-1543373014-cfe4f4bc1cdf?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-14",
+    "title": "Cherry Blossoms",
+    "category": "Photography",
+    "description": "Stunning pink cherry blossoms in full bloom.",
+    "source": "https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-15",
+    "title": "Dark Academia Library",
+    "category": "Photography",
+    "description": "Moody dark academia aesthetic old library.",
+    "source": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-16",
+    "title": "Gaming Setup",
+    "category": "Photography",
+    "description": "Ultimate RGB PC gaming setup in the dark.",
+    "source": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-17",
+    "title": "Tropical Leaves",
+    "category": "Photography",
+    "description": "Vibrant green tropical monstera leaves.",
+    "source": "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-18",
+    "title": "Electric Guitar",
+    "category": "Photography",
+    "description": "Classic rock electric guitar concert vibes.",
+    "source": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-19",
+    "title": "Milky Way Galaxy",
+    "category": "Photography",
+    "description": "Breathtaking view of the Milky Way night sky.",
+    "source": "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-20",
+    "title": "Skateboarding Tricks",
+    "category": "Photography",
+    "description": "Action shot of a skateboarder mid-air.",
+    "source": "https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "hd-21",
+    "title": "Vintage Camera",
+    "category": "Photography",
+    "description": "Classic aesthetic vintage film camera.",
+    "source": "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=800&q=80",
+    "available": true,
+    "kind": "remote"
+  },
+  {
+    "id": "collage-vintage",
+    "title": "Vintage wall collage",
+    "category": "Collage kits",
+    "description": "10 archived preview pieces",
+    "source": "assets/images/collages/vintage/01.jpg",
+    "pieces": [
+      "assets/images/collages/vintage/01.jpg",
+      "assets/images/collages/vintage/02.jpg",
+      "assets/images/collages/vintage/03.jpg",
+      "assets/images/collages/vintage/04.jpg",
+      "assets/images/collages/vintage/05.jpg",
+      "assets/images/collages/vintage/06.jpg",
+      "assets/images/collages/vintage/07.jpg",
+      "assets/images/collages/vintage/08.jpg",
+      "assets/images/collages/vintage/09.jpg",
+      "assets/images/collages/vintage/10.jpg"
+    ],
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "collage-manga",
+    "title": "Manga panel collage",
+    "category": "Collage kits",
+    "description": "10 archived preview pieces",
+    "source": "assets/images/collages/manga/01.jpg",
+    "pieces": [
+      "assets/images/collages/manga/01.jpg",
+      "assets/images/collages/manga/02.jpg",
+      "assets/images/collages/manga/03.jpg",
+      "assets/images/collages/manga/04.jpg",
+      "assets/images/collages/manga/05.jpg",
+      "assets/images/collages/manga/06.jpg",
+      "assets/images/collages/manga/07.jpg",
+      "assets/images/collages/manga/08.jpg",
+      "assets/images/collages/manga/09.jpg",
+      "assets/images/collages/manga/10.jpg"
+    ],
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "collage-motivate",
+    "title": "Motivational wall collage",
+    "category": "Collage kits",
+    "description": "5 archived preview pieces",
+    "source": "assets/images/collages/motivate/01.jpg",
+    "pieces": [
+      "assets/images/collages/motivate/01.jpg",
+      "assets/images/collages/motivate/02.jpg",
+      "assets/images/collages/motivate/03.jpg",
+      "assets/images/collages/motivate/04.webp",
+      "assets/images/collages/motivate/05.jpg"
+    ],
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "collage-boho",
+    "title": "Bohemian collage kit",
+    "category": "Collage kits",
+    "description": "Original collection listed, but source artwork missing.",
+    "available": false,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-34",
+    "title": "Campus archive artwork 1",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_ft4oceft4oceft4o.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-35",
+    "title": "Campus archive artwork 2",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_gin7tkgin7tkgin7.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-36",
+    "title": "Campus archive artwork 3",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_gin7tlgin7tlgin7.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-37",
+    "title": "Campus archive artwork 4",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_gin7tmgin7tmgin7.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-38",
+    "title": "Campus archive artwork 5",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_gin7tngin7tngin7.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  },
+  {
+    "id": "archive-39",
+    "title": "Campus archive artwork 6",
+    "category": "Campus archive",
+    "source": "assets/images/posters/Gemini_Generated_Image_gin7togin7togin7.png",
+    "description": "Existing artwork from the PrintBuddy archive; rights not verified.",
+    "available": true,
+    "kind": "legacy"
+  }
+]
