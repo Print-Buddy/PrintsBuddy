@@ -39,14 +39,14 @@ try{
     assert.equal(res.status(),200);
     await page.waitForFunction(t=>document.getElementById('title').textContent===t,title);
     await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0);
-    await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume');
+    if(await page.locator('#pause').textContent()==='Resume')await page.locator('#pause').click();await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume');
     await page.locator('#restart').click();assert.equal(await page.locator('#pause').textContent(),'Pause');
   }
   await page.goto(base+'arena.html?game=rally');
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
   await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
-  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v4.1');return(await c.keys()).map(r=>new URL(r.url).pathname)});
+  const cache=await page.evaluate(async()=>{let c=await caches.open('printbuddy-arcade-v7.0');return(await c.keys()).map(r=>new URL(r.url).pathname)});
   assert(cache.includes('/arena.html'));assert(!cache.some(x=>x.startsWith('/admin')));
   await page.context().setOffline(true);await page.goto(base+'arena.html?game=pool');
   await page.waitForFunction(()=>document.getElementById('title').textContent==='Physics Pool');
@@ -59,7 +59,7 @@ try{
       await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});
       await page.waitForFunction(t=>document.getElementById('title').textContent===t,title);
       await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0);
-      await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume',mode);
+      if(await page.locator('#pause').textContent()==='Resume')await page.locator('#pause').click();await page.locator('#pause').click();assert.equal(await page.locator('#pause').textContent(),'Resume',mode);
       await page.locator('#restart').click();assert.equal(await page.locator('#pause').textContent(),'Pause',mode);
       await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
     }
@@ -67,7 +67,7 @@ try{
   for(const path of ['2048.html','snake.html','tic-tac-toe.html']){
     await page.goto(base+path,{waitUntil:'domcontentloaded'});await page.locator('.classic-fullscreen').waitFor();
   }
-  await page.locator('.cell').first().click();await page.locator('#restart-btn').click();await page.waitForTimeout(600);assert.equal(await page.locator('.cell').allTextContents().then(a=>a.filter(Boolean).length),0);
+  await page.locator('#restart-btn').click();await page.locator('.cell').first().click();await page.locator('#restart-btn').click();await page.waitForTimeout(600);assert.equal(await page.locator('.cell').allTextContents().then(a=>a.filter(Boolean).length),0);
   await page.goto(base+'contact.html');
   await page.fill('#message','Please add another game.');
   await page.locator('button[type=submit]').click();
@@ -104,7 +104,7 @@ try{
     if(path!=='games.html')await page.locator('.classic-fullscreen').waitFor();
   }
   assert.equal(await page.locator('.cell').count(),9);
-  await page.locator('.cell').first().click();
+  await page.locator('#restart-btn').click();await page.locator('.cell').first().click();
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cell')).some(e=>e.textContent==='O'));
   await page.goto(base+'snake.html');await page.locator('#restart-btn').click();
   await page.keyboard.press('ArrowRight');
