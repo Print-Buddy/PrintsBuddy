@@ -19,14 +19,18 @@ jobs:
           persist-credentials: false
       - name: Generate catalog and SEO sitemap
         run: python3 tools/build_catalog.py
+      - name: Generate archive previews
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 tools/build_gallery.py
       - name: Validate static site
         run: python3 tools/check_site.py
       - name: Prepare public artifact
         run: |
           mkdir -p _site
-          cp -- *.html ads.txt robots.txt sitemap.xml _site/
+          cp -- *.html sw.js ads.txt robots.txt sitemap.xml _site/
           mkdir -p _site/assets
-          cp -R -- assets/css _site/assets/
+          cp -R -- assets/css assets/gallery-previews assets/gallery-data.json _site/assets/
           cp -R -- js admin catalog _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
