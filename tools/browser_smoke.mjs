@@ -123,6 +123,26 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.goto(base+'discover/index.html',{waitUntil:'domcontentloaded'});
+  const discovery=await page.evaluate(()=>fetch('manifest.json').then(r=>r.json()));
+  assert(discovery.count>=10000);
+  assert.equal(await page.locator('#dc-grid article').count(),20);
+  assert.equal(await page.locator('#dc-grid .dc-links a').count()>=40,true);
+  await page.selectOption('#dc-source','National Gallery of Art');
+  await page.waitForFunction(()=>document.getElementById('dc-status').textContent.includes('matching records'));
+  assert.equal(await page.locator('#dc-grid article').count(),20);
+  await page.locator('#dc-next').click();
+  assert((await page.locator('#dc-page').textContent()).startsWith('Page 2'));
+  await page.locator('#dc-spin').click();
+  assert.equal(await page.locator('#dc-spin').getAttribute('aria-pressed'),'true');
+  await page.locator('#dc-spin').click();
+  assert.equal(await page.locator('#dc-spin').getAttribute('aria-pressed'),'false');
+  for(const width of [390,844,1440]){
+    await page.setViewportSize({width,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'discovery viewport '+width);
+  }
+  await page.goto(base+'discover/years.html');
+  assert((await page.locator('a[href^="year-"]').count())>0);
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
