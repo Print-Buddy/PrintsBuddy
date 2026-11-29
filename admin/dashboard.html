@@ -12,16 +12,19 @@
             color: #F3F4F6;
         }
     </style>
+<meta name="description" content="Restricted PrintBuddy administrator dashboard.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/css/printbuddy.css">
 </head>
-<body class="bg-gray-900 text-white">
-    <div class="flex h-screen">
+<body class="pb-legacy bg-gray-900 text-white">
+    <div id="admin-content" class="flex h-screen" hidden style="display:none">
         <!-- Sidebar -->
         <div class="w-64 p-6 bg-gray-800">
             <h1 class="text-2xl font-bold text-white">Admin Panel</h1>
             <nav class="mt-8">
                 <a href="#" class="block px-4 py-2 text-lg text-gray-300 rounded-md hover:bg-gray-700">Dashboard</a>
-                <a href="#" class="block px-4 py-2 mt-2 text-lg text-gray-300 rounded-md hover:bg-gray-700">Analytics</a>
-                <a href="#" class="block px-4 py-2 mt-2 text-lg text-gray-300 rounded-md hover:bg-gray-700">Settings</a>
+                <a href="#analytics" class="block px-4 py-2 mt-2 text-lg text-gray-300 rounded-md hover:bg-gray-700">Analytics</a>
+                <p class="mt-2 text-gray-400">Settings not connected</p>
             </nav>
             <div class="mt-auto">
                 <button id="logout-btn" class="w-full px-4 py-2 font-semibold text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
@@ -35,8 +38,8 @@
             <h2 class="text-3xl font-bold">Welcome, Admin!</h2>
             <div class="mt-8">
                 <div class="p-6 bg-gray-800 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold">Site Analytics</h3>
-                    <p class="mt-4 text-gray-400">Total Visits: <span id="visit-count">Loading...</span></p>
+                    <h3 id="analytics" class="text-xl font-semibold">Site Analytics</h3>
+                    <p class="mt-4 text-gray-400">Total Visits: <span id="visit-count">Not connected</span></p>
                 </div>
             </div>
         </div>
@@ -62,18 +65,22 @@
         const auth = getAuth(app);
 
         const logoutBtn = document.getElementById('logout-btn');
+        document.getElementById('admin-content').hidden = true;
 
-        onAuthStateChanged(auth, (user) => {
-            if (!user) {
+        onAuthStateChanged(auth, async (user) => {
+            if (!user || !(await user.getIdTokenResult().catch(() => null))?.claims?.admin) {
                 // User is not logged in, redirect to login page
-                window.location.href = window.location.href.replace('dashboard.html', 'index.html');
+                window.location.replace('index.html');
+            } else {
+                const content = document.getElementById('admin-content');
+                content.hidden = false; content.style.display = 'flex';
             }
         });
 
         logoutBtn.addEventListener('click', () => {
             signOut(auth).then(() => {
                 // Sign-out successful.
-                window.location.href = window.location.href.replace('dashboard.html', 'index.html');
+                window.location.replace('index.html');
             }).catch((error) => {
                 // An error happened.
                 console.error(error);

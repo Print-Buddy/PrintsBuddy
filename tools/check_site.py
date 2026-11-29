@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 errors = []
 warnings = []
 required = ("index.html", "wall-of-buddy.html", "games.html", "2048.html",
-            "snake.html", "tic-tac-toe.html", "admin/index.html",
+            "snake.html", "tic-tac-toe.html", "custom-poster.html", "catalog/index.html", "admin/index.html",
             "admin/dashboard.html", "robots.txt", "sitemap.xml", "ads.txt")
 for name in required:
     if not (ROOT / name).is_file():
@@ -68,7 +68,7 @@ def check_js(source, label, module=False):
             errors.append(f"JavaScript syntax: {label}: {result.stderr.strip()}")
 
 
-pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "admin").rglob("*.html"))
+pages = sorted(ROOT.glob("*.html")) + sorted((ROOT / "admin").rglob("*.html")) + sorted((ROOT / "catalog").rglob("*.html"))
 for path in pages:
     name = path.relative_to(ROOT).as_posix()
     try:

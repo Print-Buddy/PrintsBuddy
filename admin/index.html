@@ -12,19 +12,22 @@
             color: #F3F4F6;
         }
     </style>
+<meta name="description" content="Restricted PrintBuddy administrator sign-in.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/css/printbuddy.css">
 </head>
-<body class="flex items-center justify-center h-screen">
+<body class="pb-legacy flex items-center justify-center h-screen">
     <div class="w-full max-w-md p-8 space-y-6 bg-gray-800 rounded-lg shadow-md">
         <h1 class="text-2xl font-bold text-center text-white">Admin Login</h1>
         <form id="login-form" class="space-y-6">
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
-                <input type="email" name="email" id="email" required
+                <input type="email" name="email" id="email" autocomplete="username" required
                     class="w-full px-3 py-2 mt-1 text-gray-900 bg-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500">
             </div>
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
-                <input type="password" name="password" id="password" required
+                <input type="password" name="password" id="password" autocomplete="current-password" required
                     class="w-full px-3 py-2 mt-1 text-gray-900 bg-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500">
             </div>
             <div>
@@ -34,13 +37,13 @@
                 </button>
             </div>
         </form>
-        <p id="error-message" class="text-red-500 text-center"></p>
+        <p id="error-message" role="alert" class="text-red-500 text-center"></p>
     </div>
 
     <script type="module">
         // Import the functions you need from the SDKs you need
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCmpotEkuXVl81_dqPD2gbchG8EYF9ASXc",
@@ -66,15 +69,21 @@
             const password = loginForm.password.value;
 
             signInWithEmailAndPassword(auth, email, password)
-                .then((userCredential) => {
+                .then(async (userCredential) => {
                     // Signed in 
                     const user = userCredential.user;
-                    window.location.href = window.location.href.replace('index.html', 'dashboard.html');
+                    const token = await user.getIdTokenResult(true);
+                    if (!token.claims.admin) {
+                        await signOut(auth);
+                        errorMessage.textContent = 'This account is not authorized for administration.';
+                        return;
+                    }
+                    window.location.replace('dashboard.html');
                 })
                 .catch((error) => {
                     const errorCode = error.code;
                     const errorMessageText = error.message;
-                    errorMessage.textContent = errorMessageText;
+                    errorMessage.textContent = 'Sign-in failed. Check your credentials and try again.';
                 });
         });
     </script>
