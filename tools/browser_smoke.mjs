@@ -64,6 +64,7 @@ try{
   assert((await page.locator('#whatsapp').getAttribute('href')).startsWith('https://wa.me/'));
   await page.fill('#message','Updated feedback');assert.equal(await page.locator('#whatsapp').isVisible(),false);
   await page.goto(base+'wall-of-buddy.html');
+  await page.selectOption('#museum-source','aic');
   await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({headers:{'access-control-allow-origin':'*'},json:{data:[{id:123,title:'Test open art',artist_title:'Test artist',image_id:'1234-abcd',is_public_domain:true},{id:124,title:'Restricted',image_id:'1234-abce',is_public_domain:false}],pagination:{total_pages:1}}}));
   await page.locator('#museum-load').click();
   await page.waitForFunction(()=>document.querySelectorAll('#museum-cards article').length===1);
@@ -74,6 +75,12 @@ try{
   await page.locator('#museum-load').click();await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
   assert.equal(await page.locator('#museum-cards article').count(),1);
   assert.equal(await page.locator('#museum-cards a').last().getAttribute('href'),'https://images.metmuseum.org/original.jpg');
+  await page.unroute('https://api.artic.edu/api/v1/artworks/search?*');
+  await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({status:403,headers:{'access-control-allow-origin':'*'},body:'Forbidden'}));
+  await page.selectOption('#museum-source','aic');await page.locator('#museum-load').click();
+  await page.locator('#museum-fallback').waitFor();await page.locator('#museum-fallback').click();
+  await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
+  assert.equal(await page.locator('#museum-source').inputValue(),'met');
   await page.goto(base+'play.html?game=math');await page.evaluate(async()=>{await navigator.serviceWorker.ready});await page.reload();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   await page.context().setOffline(true);await page.goto(base+'play.html?game=maze');await page.waitForFunction(()=>document.getElementById('title').textContent==='Maze Escape');await page.context().setOffline(false);
