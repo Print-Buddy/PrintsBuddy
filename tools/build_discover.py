@@ -66,7 +66,7 @@ def loc():
     return result
 def commons(job):
     group,cat=job
-    params={"action":"query","generator":"categorymembers","gcmtitle":"Category:"+cat,"gcmtype":"file","gcmlimit":"30","prop":"imageinfo","iiprop":"url|size|mime|timestamp|extmetadata","iiurlwidth":"400","iiextmetadatafilter":"Artist|Credit|LicenseShortName|LicenseUrl|DateTimeOriginal|ImageDescription|Restrictions","format":"json","formatversion":"2","maxlag":"5"}
+    params={"action":"query","generator":"categorymembers","gcmtitle":"Category:"+cat,"gcmtype":"file","gcmlimit":"30","prop":"imageinfo","iiprop":"url|size|mime|timestamp|extmetadata","iiurlwidth":"500","iiextmetadatafilter":"Artist|Credit|LicenseShortName|LicenseUrl|DateTimeOriginal|ImageDescription|Restrictions","format":"json","formatversion":"2","maxlag":"5"}
     endpoint="https://commons.wikimedia.org/w/api.php?"
     d=get_json(endpoint+urllib.parse.urlencode(params))
     pages=d.get("query",{}).get("pages",[])
@@ -89,7 +89,7 @@ def commons(job):
         if rights.lower()!="public domain" and not artist:rejected["creator"]+=1;continue
         if not license:license="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
         image=i.get("url","");preview=i.get("thumburl","");record=i.get("descriptionurl","")
-        if i.get("mime") not in ("image/jpeg","image/png","image/webp") or not safe(image,{"upload.wikimedia.org"}) or not safe(preview,{"upload.wikimedia.org"}) or not safe(record,{"commons.wikimedia.org"}) or min(i.get("width",0),i.get("height",0))<600:rejected["image"]+=1;continue
+        if i.get("mime") not in ("image/jpeg","image/png","image/webp") or not safe(image,{"upload.wikimedia.org"}) or not safe(preview,{"upload.wikimedia.org","thumb.wikimedia.org"}) or not safe(record,{"commons.wikimedia.org"}) or min(i.get("width",0),i.get("height",0))<600:rejected["image"]+=1;continue
         date=val("DateTimeOriginal")
         result.append({"id":"commons-"+str(p["pageid"]),"title":title,"artist":artist or "Creator not recorded","credit":credit,"date":date,"year":year(date),"category":group,"source":"Wikimedia Commons","rights":rights,"license":license,"preview":preview,"image":image,"record":record,"added":i.get("timestamp",""),"width":i["width"],"height":i["height"]})
     print("Commons category:",cat,"candidates",len(pages),"eligible",len(result),"rejected",dict(rejected))
