@@ -72,7 +72,7 @@
         </nav>
     </header>
 
-    <main>
+    <main><p id="classic-record" class="text-center text-yellow-400 mb-4" role="status">Local game progress</p>
         <div class="w-full max-w-2xl mb-4 flex justify-between items-center">
             <a href="games.html" class="inline-flex items-center text-cyan-400 hover:text-yellow-400 transition-colors font-semibold">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
@@ -102,7 +102,7 @@
 
     <footer><p>PrintBuddy · Former student-run startup at MNIT Jaipur · Permanently closed</p><p><a href="wall-of-buddy.html">Browse original posters</a> · <a href="custom-poster.html">Custom size planner</a></p></footer>
 
-    <script>
+    <script src="js/progress.js"></script><script>
         const canvas = document.getElementById('game-board');
         const ctx = canvas.getContext('2d');
         const scoreElement = document.getElementById('score');
@@ -120,6 +120,9 @@
         let gameLoop;
         let isGameOver = false;
         let turnLocked = false;
+        let record=PBProgress.load('classic-snake'),level=1,highest=record?.highest||1,best=record?.best||0,resuming=false;
+        const delay=()=>Math.max(55,100-3*(level-1));
+        function checkpoint(){if(!snake.length)return;highest=Math.max(highest,level);best=Math.max(best,score);PBProgress.label('classic-record','Level '+level+' · Highest '+highest+' · Best '+best);PBProgress.save('classic-snake',{level,highest,best,score,entry:0,ended:isGameOver,state:{snake,dx,dy,foodX,foodY}})}
 
         function initGame() {
             snake = [
@@ -128,16 +131,16 @@
             dx = 0;
             dy = 0;
             turnLocked = false;
-            score = 0;
+            score = 0;level=1;resuming=false;
             scoreElement.innerText = score;
             isGameOver = false;
             placeFood();
             if(gameLoop) clearInterval(gameLoop);
-            gameLoop = setInterval(drawGame, 100);
+            gameLoop = setInterval(drawGame, delay());checkpoint();
         }
 
         function drawGame() {
-            if (document.hidden) return;
+            if (document.hidden||resuming) return;
             turnLocked = false;
             clearScreen();
             if (isGameOver) {
@@ -154,7 +157,7 @@
             moveSnake();
             checkCollision();
             drawFood();
-            drawSnake();
+            drawSnake();checkpoint();
         }
 
         function clearScreen() {
@@ -177,6 +180,7 @@
 
             if (head.x === foodX && head.y === foodY) {
                 score += 10;
+                if(score%50===0){level++;clearInterval(gameLoop);gameLoop=setInterval(drawGame,delay());}
                 scoreElement.innerText = score;
                 placeFood();
             } else {
@@ -213,12 +217,13 @@
 
         function placeFood() {
             const free=[]; for(let y=0;y<tileCount;y++) for(let x=0;x<tileCount;x++) if(!snake.some(p=>p.x===x&&p.y===y)) free.push({x,y});
-            if(!free.length){isGameOver=true;foodX=foodY=-1;return;}
+            if(!free.length){level++;snake=[{x:10,y:10}];dx=dy=0;placeFood();return;}
             const p=free[Math.floor(Math.random()*free.length)];foodX=p.x;foodY=p.y;
         }
 
         function changeDirection(newDx, newDy) {
             if (!snake.length || isGameOver || turnLocked) return;
+            resuming=false;
             // Prevent 180 degree turns
             if ((newDx === 1 && dx === -1) || (newDx === -1 && dx === 1) ||
                 (newDy === 1 && dy === -1) || (newDy === -1 && dy === 1)) {
@@ -257,6 +262,9 @@
         ctx.font = "20px Inter";
         ctx.textAlign = "center";
         ctx.fillText("Press Start to Play", canvas.width / 2, canvas.height / 2);
+        if(record&&!record.ended&&Array.isArray(record.state.snake)&&record.state.snake.length){({snake,dx,dy,foodX,foodY}=record.state);score=record.score;level=record.level;resuming=true;scoreElement.innerText=score;clearScreen();drawFood();drawSnake();ctx.fillStyle='white';ctx.font='16px sans-serif';ctx.fillText('Saved — press a direction to continue',canvas.width/2,20);gameLoop=setInterval(drawGame,delay());checkpoint()}
+        else PBProgress.label('classic-record','Level 1 · Highest '+highest+' · Best '+best);
+        window.addEventListener('pagehide',checkpoint);
 
     </script>
 <script src="js/classic-controls.js" defer></script><script src="js/arcade-offline.js" defer></script></body>
