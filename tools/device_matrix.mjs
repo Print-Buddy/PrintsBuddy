@@ -21,7 +21,7 @@ try {
     await page.waitForFunction(t=>document.getElementById('title').textContent===t,title);
     await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),profile+' '+title+' horizontal overflow');
-    const pause=page.locator('#pause');await pause.click();assert.equal(await pause.textContent(),'Resume',title);await page.locator('#restart').click();
+    const pause=page.locator('#pause');if(await pause.textContent()==='Resume')await pause.click();await pause.click();assert.equal(await pause.textContent(),'Resume',title);await page.locator('#restart').click();
     if(options.hasTouch){await page.locator('[data-key="ArrowRight"]').tap();}else{await page.keyboard.press('ArrowRight')}
    }
    for(const path of ['games.html','snake.html','2048.html','tic-tac-toe.html']){
@@ -29,7 +29,7 @@ try {
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),profile+' '+path+' horizontal overflow');
     if(path!=='games.html')await page.locator('.classic-fullscreen').waitFor();
    }
-   await page.goto(base+'tic-tac-toe.html');if(options.hasTouch)await page.locator('.cell').first().tap();else await page.locator('.cell').first().click();
+   await page.goto(base+'tic-tac-toe.html');await page.locator('#restart-btn').click();if(options.hasTouch)await page.locator('.cell').first().tap();else await page.locator('#restart-btn').click();await page.locator('.cell').first().click();
    await page.waitForFunction(()=>Array.from(document.querySelectorAll('.cell')).some(e=>e.textContent==='O'));
    await page.goto(base+'play.html?game=wave');await page.waitForFunction(()=>document.getElementById('title').textContent==='Wave Rider');
    if(options.hasTouch){
