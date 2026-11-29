@@ -26,6 +26,8 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 tools/build_gallery.py
+      - name: Build real open-access poster library
+        run: python3 tools/build_poster_library.py
       - name: Validate static site
         run: python3 tools/check_site.py
       - name: Prepare public artifact
@@ -34,7 +36,7 @@ jobs:
           cp -- *.html sw.js ads.txt robots.txt sitemap.xml _site/
           mkdir -p _site/assets
           cp -R -- assets/css assets/gallery-previews assets/gallery-data.json _site/assets/
-          cp -R -- js admin catalog _site/
+          cp -R -- js admin catalog poster-library _site/
           touch _site/.nojekyll
       - uses: actions/setup-node@v4
         with:
