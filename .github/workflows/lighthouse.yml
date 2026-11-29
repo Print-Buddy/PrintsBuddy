@@ -23,6 +23,10 @@ jobs:
           node-version: '22'
       - name: Generate catalog
         run: python3 tools/build_catalog.py
+      - name: Generate gallery previews
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 tools/build_gallery.py
       - name: Audit home page
         run: |
           python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/printbuddy-http.log 2>&1 &
