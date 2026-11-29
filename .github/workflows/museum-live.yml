@@ -1,0 +1,24 @@
+name: Museum live integration
+on:
+  pull_request:
+    paths: ['js/gallery.js','tools/check_museum_live.py','.github/workflows/museum-live.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  museum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify live museum endpoints
+        run: python3 tools/check_museum_live.py
+      - name: Publish probe result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: museum-live-report
+          path: museum-live-report.json
+          if-no-files-found: warn
