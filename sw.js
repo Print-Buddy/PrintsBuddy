@@ -1,7 +1,7 @@
 /* Cache only public arcade assets, never admin pages or external images. */
-const CACHE='printbuddy-arcade-v3.3';
+const CACHE='printbuddy-arcade-v4.0';
 const scope=new URL(self.registration.scope);
-const assets=['arena.html','games.html','js/arena.js','assets/css/arena.css','assets/css/printbuddy.css'].map(x=>new URL(x,scope).href);
+const assets=['arena.html','games.html','play.html','js/playlab.js','js/playlab-games.js','js/arena.js','assets/css/arena.css','assets/css/printbuddy.css'].map(x=>new URL(x,scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(assets))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const name of await caches.keys())if(name.startsWith('printbuddy-arcade-')&&name!==CACHE)await caches.delete(name);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{
