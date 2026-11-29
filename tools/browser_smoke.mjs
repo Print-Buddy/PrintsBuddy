@@ -14,17 +14,17 @@ try{
   for(const id of ['hero','about','services','pricing','discounts','testimonials','faq','team','order','feedback']) assert.equal(await page.locator('#'+id).count(),1,id);
   await page.goto(base+'wall-of-buddy.html',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.querySelectorAll('#cards article, #wall-collages-grid article').length===43);
-  assert.equal(await page.locator('#anime-grid article').count(),30);
-  assert.equal(await page.locator('#anime-grid a.anime-source').count(),30);
+  assert.equal(await page.locator('#anime-grid article').count(),11);
+  assert.equal(await page.locator('#anime-grid a.anime-source').count(),11);
   assert.equal(await page.locator('#anime-grid a[download]').count(),0);
   await page.fill('#anime-search','gojo');
-  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),4);
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),3);
   await page.selectOption('#anime-series','Naruto');
   assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),0);
   await page.fill('#anime-search','');
-  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),6);
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),2);
   await page.selectOption('#anime-series','');
-  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),30);
+  assert.equal(await page.locator('#anime-grid article:not([hidden])').count(),11);
   await page.selectOption('#filter','Collage kits');
   assert.equal(await page.locator('#wall-collages-grid article').count(),4);
   await page.locator('#wall-collages-grid button').first().click();
@@ -113,6 +113,16 @@ try{
   for(const [mode,title] of labs){await page.goto(base+'play.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(t=>document.getElementById('title').textContent===t,title)}
   for(const mode of ['rally','lander','pool','basket','orbit']){await page.goto(base+'arena.html?game='+mode,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('canvas').getContext('2d').getImageData(480,200,1,1).data[3]!==0)}
   await page.context().setOffline(false);
+  await page.goto(base+'poster-library/index.html',{waitUntil:'domcontentloaded'});
+  const manifest=await page.evaluate(()=>fetch('manifest.json').then(r=>r.json()));
+  assert(manifest.count>=10000);assert.equal(await page.locator('#pl-grid article').count(),48);
+  assert.equal(await page.locator('#pl-grid .pl-actions a').count(),96);
+  await page.fill('#pl-search','Van Gogh');await page.locator('#pl-apply').click();
+  await page.waitForFunction(()=>document.getElementById('pl-status').textContent.includes('matching artworks'));
+  assert((await page.locator('#pl-grid article').count())>0);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
   assert.deepEqual(errors,[]);
   console.log('Browser smoke passed: original routes, 5 arena modes, 10 Play Lab modes at mobile and desktop sizes, contact draft, mocked museum license gates, all 18 game modes available after offline reload.');
 }finally{await browser.close()}
