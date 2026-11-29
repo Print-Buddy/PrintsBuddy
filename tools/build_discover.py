@@ -84,28 +84,69 @@ def commons(job):
         date=val("DateTimeOriginal")
         result.append({"id":"commons-"+str(p["pageid"]),"title":title,"artist":artist or "Creator not recorded","credit":credit,"date":date,"year":year(date),"category":group,"source":"Wikimedia Commons","rights":rights,"license":license,"preview":preview,"image":image,"record":record,"added":i.get("timestamp",""),"width":i["width"],"height":i["height"]})
     return result
+def met():
+    result=[]
+    for category,q in [("japanese","Japanese woodblock print"),("nature","botanical print"),("fashion","fashion plate")]:
+        try:
+            u="https://collectionapi.metmuseum.org/public/collection/v1.1/search?"+urllib.parse.urlencode({"q":q,"hasImages":"true","limit":8,"offset":0})
+            ids=get_json(u).get("objectIDs") or []
+            for oid in ids[:4]:
+                if not isinstance(oid,int):continue
+                a=get_json("https://collectionapi.metmuseum.org/public/collection/v1/objects/"+str(oid))
+                if a.get("isPublicDomain") is not True:continue
+                full=a.get("primaryImage","");preview=a.get("primaryImageSmall") or full;record=a.get("objectURL","")
+                if not safe(full,{"images.metmuseum.org"}) or not safe(preview,{"images.metmuseum.org"}) or not safe(record,{"www.metmuseum.org"}):continue
+                d=clean(a.get("objectDate"))
+                result.append({"id":"met-"+str(oid),"title":clean(a.get("title")),"artist":clean(a.get("artistDisplayName") or "Artist not recorded"),"date":d,"year":year(d),"category":category,"source":"The Metropolitan Museum of Art","rights":"Open access / CC0","license":"https://www.metmuseum.org/hubs/open-access","preview":preview,"image":full,"record":record,"added":"","width":0,"height":0})
+        except Exception as ex:print("Met theme unavailable:",q,str(ex)[:100])
+    return result
+def aic():
+    result=[]
+    for category,q in [("vintage","poster"),("landscape","landscape")]:
+        try:
+            u="https://api.artic.edu/api/v1/artworks/search?"+urllib.parse.urlencode({"q":q,"query[term][is_public_domain]":"true","fields":"id,title,artist_title,date_display,image_id,is_public_domain","limit":20})
+            for a in get_json(u).get("data",[]):
+                if a.get("is_public_domain") is not True or not re.fullmatch(r"[0-9a-f-]+",a.get("image_id") or ""):continue
+                base="https://www.artic.edu/iiif/2/"+a["image_id"]
+                d=clean(a.get("date_display"))
+                result.append({"id":"aic-"+str(a["id"]),"title":clean(a.get("title")),"artist":clean(a.get("artist_title") or "Artist not recorded"),"date":d,"year":year(d),"category":category,"source":"Art Institute of Chicago","rights":"Public domain","license":"https://www.artic.edu/open-access/open-access-images","preview":base+"/full/400,/0/default.jpg","image":base+"/full/1686,/0/default.jpg","record":"https://www.artic.edu/artworks/"+str(a["id"]),"added":"","width":0,"height":0})
+        except Exception as ex:print("AIC theme unavailable:",q,str(ex)[:100])
+    return result
+CACHE=ROOT/".poster-source-cache"
+def cached(name,fn,*args):
+    p=CACHE/(name+".json")
+    current=attempt(fn,*args)
+    if current:
+        CACHE.mkdir(exist_ok=True);p.write_text(json.dumps(current,ensure_ascii=False))
+        return current
+    if p.exists():
+        print("Using last successful snapshot:",name)
+        return json.loads(p.read_text())
+    return []
 def attempt(fn,*args):
     try:return fn(*args)
     except Exception as e:print("Optional provider unavailable:",fn.__name__,str(e)[:180]);return []
 def e(v):return html.escape(str(v),quote=True)
 def card(a):
     img=a.get("local_preview") or a["preview"]; date=a.get("date") or "Date not documented"
-    image=f'<a href="{e(a["image"])}" target="_blank" rel="noopener noreferrer">Original image</a>' if a.get("image") else ""
+    image=f'<a href="{e(a["image"])}" target="_blank" rel="noopener noreferrer">Available full/high-res image</a>' if a.get("image") else ""
     return f'<article class="dc-card" data-id="{e(a["id"])}"><a class="dc-image" href="{e(a["record"])}" target="_blank" rel="noopener noreferrer"><img src="{e(img)}" alt="{e(a["title"])}" loading="lazy" decoding="async"></a><div class="dc-info"><h2>{e(a["title"])}</h2><p>{e(a["artist"])} · {e(date)}</p><p>{e(a["source"])} · {e(a["rights"])}</p><p>{e(a.get("credit",""))}</p><div class="dc-links"><a href="{e(a["record"])}" target="_blank" rel="noopener noreferrer">Source</a>{image}<a href="{e(a["license"])}" target="_blank" rel="noopener noreferrer">Rights</a></div></div></article>'
 def page(items, title, desc, name, categories, years, count, filt="", yr=""):
     opts="".join(f'<option value="{e(k)}"{" selected" if k==filt else ""}>{e(LABELS[k])} ({v:,})</option>' for k,v in sorted(categories.items()) if k in LABELS)
     yopts="".join(f'<option value="{y}"{" selected" if str(y)==str(yr) else ""}>{y} ({v:,})</option>' for y,v in sorted(years.items(),reverse=True))
     nav="".join(f'<a href="theme-{k}.html">{e(LABELS[k])}</a>' for k in LABELS if categories[k])
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PrintBuddy</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE}discover/{name}"><link rel="stylesheet" href="../assets/css/discover.css"></head><body><header><a href="../index.html">Print$Buddy</a><nav><a href="../wall-of-buddy.html">Wall of Buddy</a><a href="../games.html">Games</a></nav></header><main><section class="dc-hero"><p>GLOBAL POSTER DISCOVERY</p><h1>{e(title)}</h1><p>{e(desc)} Browse actual source dates, not invented release years. Dates may refer to artwork or photo creation, not the subject's model or film release.</p><div class="dc-nav">{nav}<a href="../wall-of-buddy.html#anime-wall">Licensed anime references</a><a href="../catalog/study/index.html">Motivational originals</a><a href="years.html">Year archive</a></div></section><div class="dc-controls"><label>Search<input id="dc-query" type="search" maxlength="120" placeholder="Cars, artist, title, 1965…"></label><label>Theme<select id="dc-theme"><option value="">All collections</option>{opts}</select></label><label>Year<select id="dc-year"><option value="">Any documented year</option>{yopts}</select></label><label>Source<select id="dc-source"><option value="">All sources</option><option>National Gallery of Art</option><option>Library of Congress</option><option>Wikimedia Commons</option><option>Displate</option></select></label><button id="dc-search">Search</button><button id="dc-reset">Reset</button></div><section class="dc-rotate"><div id="dc-showcase" hidden></div><button id="dc-spin" aria-pressed="false">Start 1-second showcase</button><p>Optional rotating preview; pause anytime. No automatic full-grid reloads.</p></section><p id="dc-status" role="status">{count:,} indexed records · first {len(items)} displayed</p><div class="dc-grid" id="dc-grid">{"".join(map(card,items))}</div><nav class="dc-pages"><button id="dc-prev" disabled>Previous</button><span id="dc-page">Page 1</span><button id="dc-next">Next 20</button></nav></main><footer>PrintBuddy · Former student-run startup at MNIT Jaipur · Permanently closed. Source-specific rights apply. Mature cinema and fashion references are non-explicit. External availability varies.</footer><script src="../js/discover.js" defer></script></body></html>'''
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PrintBuddy</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{BASE}discover/{name}"><link rel="stylesheet" href="../assets/css/discover.css"></head><body><header><a href="../index.html">Print$Buddy</a><nav><a href="../wall-of-buddy.html">Wall of Buddy</a><a href="../games.html">Games</a></nav></header><main><section class="dc-hero"><p>GLOBAL POSTER DISCOVERY</p><h1>{e(title)}</h1><p>{e(desc)} Browse actual source dates, not invented release years. Dates may refer to artwork or photo creation, not the subject's model or film release.</p><div class="dc-nav">{nav}<a href="../wall-of-buddy.html#anime-wall">Licensed anime references</a><a href="../catalog/study/index.html">Motivational originals</a><a href="years.html">Year archive</a></div></section><div class="dc-controls"><label>Search<input id="dc-query" type="search" maxlength="120" placeholder="Cars, artist, title, 1965…"></label><label>Theme<select id="dc-theme"><option value="">All collections</option>{opts}</select></label><label>Year<select id="dc-year"><option value="">Any documented year</option>{yopts}</select></label><label>Source<select id="dc-source"><option value="">All sources</option><option>National Gallery of Art</option><option>Library of Congress</option><option>Wikimedia Commons</option><option>The Metropolitan Museum of Art</option><option>Art Institute of Chicago</option><option>Displate</option></select></label><button id="dc-search">Search</button><button id="dc-reset">Reset</button></div><section class="dc-rotate"><div id="dc-showcase" hidden></div><button id="dc-spin" aria-pressed="false">Start 1-second showcase</button><p>Optional rotating preview; pause anytime. No automatic full-grid reloads.</p></section><p id="dc-status" role="status">{count:,} indexed records · first {len(items)} displayed</p><div class="dc-grid" id="dc-grid">{"".join(map(card,items))}</div><nav class="dc-pages"><button id="dc-prev" disabled>Previous</button><span id="dc-page">Page 1</span><button id="dc-next">Next 20</button></nav></main><footer>PrintBuddy · Former student-run startup at MNIT Jaipur · Permanently closed. Source-specific rights apply. Mature cinema and fashion references are non-explicit. External availability varies.</footer><script src="../js/discover.js" defer></script></body></html>'''
 def main():
     OUT.mkdir(exist_ok=True)
     old=json.loads((ROOT/"poster-library/index.json").read_text())
     for a in old:
         a["year"]=year(a.get("date",""));a["category"]=classify(a["title"],a["category"])
     with ThreadPoolExecutor(max_workers=3) as pool:
-        future=pool.submit(attempt,loc)
-        commons_data=list(pool.map(lambda x:attempt(commons,x),COMMONS))
-        loc_data=future.result()
+        future=pool.submit(cached,"loc",loc)
+        met_future=pool.submit(cached,"met",met)
+        aic_future=pool.submit(cached,"aic",aic)
+        commons_data=list(pool.map(lambda x:cached("commons-"+hashlib.sha256(x[1].encode()).hexdigest()[:16],commons,x),COMMONS))
+        loc_data=future.result();met_data=met_future.result();aic_data=aic_future.result()
     # Preserve only actual image-backed licensed retailer references already present on the site.
     from html.parser import HTMLParser
     class Anime(HTMLParser):
@@ -122,20 +163,20 @@ def main():
     for a in parser.items:
         if not safe(a.get("preview"),{"cdn.displate.com"}) or not safe(a.get("record"),{"displate.com"}):continue
         anime.append({"id":"anime-"+a["record"].rsplit("/",1)[-1],"title":clean(a.get("alt")),"artist":a["data-anime-series"],"date":"","year":None,"category":"anime","source":"Displate","rights":"Retailer reference only; no printable download","license":"https://displate.com/browse-brands","preview":a["preview"],"image":"","record":a["record"],"added":"","width":0,"height":0})
-    combined=anime+[x for group in commons_data for x in group]+loc_data+old
+    combined=anime+[x for group in commons_data for x in group]+loc_data+met_data+aic_data+old
     seen=set();ids=set();items=[]
     for a in combined:
         if a["id"] in ids or a["preview"] in seen or not a.get("title") or BLOCK.search(a["title"]):continue
         ids.add(a["id"]);seen.add(a["preview"]);items.append(a)
     # New source sections precede the prior NGA snapshot; within each source keep known upload times newest first.
-    priority={"Displate":0,"Wikimedia Commons":1,"Library of Congress":2,"National Gallery of Art":3}
+    priority={"Displate":0,"Wikimedia Commons":1,"Library of Congress":2,"The Metropolitan Museum of Art":3,"Art Institute of Chicago":4,"National Gallery of Art":5}
     items.sort(key=lambda a:a.get("added",""),reverse=True)
     items.sort(key=lambda a:priority.get(a["source"],9))
     counts=Counter(a["category"] for a in items);years=Counter(a["year"] for a in items if a.get("year"));sources=Counter(a["source"] for a in items)
     # Local first-view thumbnails only for permitted, public collection assets; no retailer copying.
     thumbdir=OUT/"thumbs";thumbdir.mkdir(exist_ok=True)
     def thumbnail(a):
-        if a["source"]!="National Gallery of Art":return
+        if a["source"] not in ("National Gallery of Art","The Metropolitan Museum of Art","Art Institute of Chicago"):return
         try:
             with Image.open(io.BytesIO(fetch(a["preview"],2_000_000))) as im:
                 im=ImageOps.exif_transpose(im).convert("RGB");im.thumbnail((400,400))
@@ -149,6 +190,7 @@ def main():
         if groups[key]:first.append(groups[key][0]);used.add(groups[key][0]["id"])
     first=(first+[a for a in items if a["id"] not in used])[:20]
     with ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(thumbnail,first))
+    items=first+[a for a in items if a["id"] not in {x["id"] for x in first}]
     n=len(items);assert n>=10000
     paths=[]
     def write(name, subset, title, desc, filt="",yr=""):
