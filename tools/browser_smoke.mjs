@@ -64,13 +64,13 @@ try{
   assert((await page.locator('#whatsapp').getAttribute('href')).startsWith('https://wa.me/'));
   await page.fill('#message','Updated feedback');assert.equal(await page.locator('#whatsapp').isVisible(),false);
   await page.goto(base+'wall-of-buddy.html');
-  await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({json:{data:[{id:123,title:'Test open art',artist_title:'Test artist',image_id:'1234-abcd',is_public_domain:true},{id:124,title:'Restricted',image_id:'1234-abce',is_public_domain:false}],pagination:{total_pages:1}}}));
+  await page.route('https://api.artic.edu/api/v1/artworks/search?*',route=>route.fulfill({headers:{'access-control-allow-origin':'*'},json:{data:[{id:123,title:'Test open art',artist_title:'Test artist',image_id:'1234-abcd',is_public_domain:true},{id:124,title:'Restricted',image_id:'1234-abce',is_public_domain:false}],pagination:{total_pages:1}}}));
   await page.locator('#museum-load').click();
   await page.waitForFunction(()=>document.querySelectorAll('#museum-cards article').length===1);
-  assert((await page.locator('#museum-cards a').last().getAttribute('href')).includes('/full/full/'));
+  assert((await page.locator('#museum-cards a').last().getAttribute('href')).includes('/full/1686,/'));
   await page.selectOption('#museum-source','met');
-  await page.route('https://collectionapi.metmuseum.org/public/collection/v1.1/search?*',route=>route.fulfill({json:{total:2,objectIDs:[123,124]}}));
-  await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/*',route=>route.fulfill({json:{objectID:123,title:'Met test',isPublicDomain:route.request().url().endsWith('/123'),primaryImage:'https://images.metmuseum.org/original.jpg',primaryImageSmall:'https://images.metmuseum.org/small.jpg',objectURL:'https://www.metmuseum.org/art/collection/search/123'}}));
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1.1/search?*',route=>route.fulfill({headers:{'access-control-allow-origin':'*'},json:{total:2,objectIDs:[123,124]}}));
+  await page.route('https://collectionapi.metmuseum.org/public/collection/v1/objects/*',route=>route.fulfill({headers:{'access-control-allow-origin':'*'},json:{objectID:123,title:'Met test',isPublicDomain:route.request().url().endsWith('/123'),primaryImage:'https://images.metmuseum.org/original.jpg',primaryImageSmall:'https://images.metmuseum.org/small.jpg',objectURL:'https://www.metmuseum.org/art/collection/search/123'}}));
   await page.locator('#museum-load').click();await page.waitForFunction(()=>document.querySelector('#museum-status').textContent.includes('public-domain works loaded'));
   assert.equal(await page.locator('#museum-cards article').count(),1);
   assert.equal(await page.locator('#museum-cards a').last().getAttribute('href'),'https://images.metmuseum.org/original.jpg');
