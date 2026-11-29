@@ -111,6 +111,11 @@ def main():
         p=Path(tmp)
         for name in ("published_images.csv","objects.csv"):get_file(name,p/name)
         items=eligible(rows(p/"published_images.csv"),rows(p/"objects.csv"))
+    wall=ROOT/"wall-of-buddy.html"
+    markup=wall.read_text(encoding="utf-8")
+    previews='<div class="pl-top-preview">'+''.join(f'<a href="{escape(a["record"],quote=True)}" target="_blank" rel="noopener noreferrer"><img src="{escape(a["preview"],quote=True)}" alt="{escape(a["title"],quote=True)}" loading="lazy" decoding="async"><span>{escape(a["title"])}</span></a>' for a in items[:8])+'</div>'
+    marker="<!-- REAL_LIBRARY_PREVIEWS -->"
+    if marker in markup: wall.write_text(markup.replace(marker,marker+"<!-- START REAL PREVIEWS -->"+previews+"<!-- END REAL PREVIEWS -->") if "<!-- START REAL PREVIEWS -->" not in markup else re.sub(r"<!-- START REAL PREVIEWS -->.*?<!-- END REAL PREVIEWS -->","<!-- START REAL PREVIEWS -->"+previews+"<!-- END REAL PREVIEWS -->",markup,flags=re.S),encoding="utf-8")
     count=len(items);counts=Counter(a["category"] for a in items);pages=(count+SIZE-1)//SIZE
     for old in OUT.glob("page-*.html"):old.unlink()
     for n in range(1,pages+1):
