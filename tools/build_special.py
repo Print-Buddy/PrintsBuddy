@@ -73,7 +73,7 @@ PALETTES=[("#14283a","#f6e8ce","#e6a34e"),("#f5eedf","#1f2f38","#a03f39"),("#152
 def svg(title,subtitle,group,i):
     bg,ink,accent=PALETTES[i%len(PALETTES)]
     lines=textwrap.wrap(title,width=19,break_long_words=False)
-    font=min(116, int(850/max(map(len,lines))*1.6))
+    font=min(100, int(880/(max(map(len,lines))*.78)))
     y=700-(len(lines)-1)*font*.58
     style=i%3
     main=[]
@@ -102,7 +102,7 @@ def detail(a):
     id=a["id"];title=a["title"];desc=f'{title} — {a.get("artist") or "Creator not recorded"}. {a.get("source")}. {a.get("date") or "Date not documented"}. {a.get("rights","Source rights apply")}.'
     p=a["preview"];original=a.get("image");source=a["record"];canon=BASE+"art/"+id+".html"
     p_abs=p if p.startswith("https://") else BASE+p.removeprefix("../")
-    info={"@context":"https://schema.org","@type":"ImageObject","name":title,"description":desc,"contentUrl":p_abs,"url":canon,"creditText":a.get("artist",""),"acquireLicensePage":a.get("license") or source}
+    info={"@context":"https://schema.org","@type":"ImageObject","name":title,"description":desc,"contentUrl":p_abs,"url":canon,"creditText":a.get("artist",""),"acquireLicensePage":(BASE+(a.get("license") or source).removeprefix("../") if (a.get("license") or source).startswith("../") else a.get("license") or source)}
     if a.get("year"):info["temporalCoverage"]=str(a["year"])
     if original and a.get("source")=="PrintBuddy Originals":info["contentUrl"]=BASE+original.removeprefix("../")
     # Do not assert ownership, release dates, or geographic provenance not recorded by the provider.
